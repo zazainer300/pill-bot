@@ -1,0 +1,3483 @@
+NOTHINGPORT — COMPACT PORTING ANALYSIS
+OnePlus Nord CE 3 5G / Nothing OS Asteroids
+=================================================================
+
+
+
+=================================================================
+SECTION: 00_SUMMARY.txt
+=================================================================
+==================================================
+PROJECT SUMMARY
+Generated: Tue Dec 22 22:55:42 +10 2026
+==================================================
+
+Project: Nothing OS 4.0 Asteroids -> OnePlus Nord CE 3 5G
+Device target: OnePlus CPH2569 / OP5953L1 / ziti
+Donor: Nothing Phone (3a), Asteroids, Android 16
+Source directory: /mnt/c/NothingPort
+
+Detected tools:
+  [OK] bash: /usr/bin/bash
+  [OK] python3: /usr/bin/python3
+  [OK] java: /usr/bin/java
+  [--] adb: not found in PATH
+  [--] fastboot: not found in PATH
+  [OK] fsck.erofs: /usr/bin/fsck.erofs
+  [OK] dump.erofs: /usr/bin/dump.erofs
+  [OK] readelf: /usr/bin/readelf
+  [OK] aarch64-linux-gnu-readelf: /usr/bin/aarch64-linux-gnu-readelf
+  [OK] aarch64-linux-gnu-objdump: /usr/bin/aarch64-linux-gnu-objdump
+  [OK] unzip: /usr/bin/unzip
+  [--] 7z: not found in PATH
+  [--] zip: not found in PATH
+
+Important directories:
+  /mnt/c/NothingPort/Asteroids_B4.0
+  /mnt/c/NothingPort/Extracted/system
+  /mnt/c/NothingPort/Extracted/system_ext
+  /mnt/c/NothingPort/Extracted/product
+  /mnt/c/NothingPort/Extracted/vendor
+  /mnt/c/NothingPort/Extracted/odm
+  /mnt/c/NothingPort/Analysis/NothingLauncher3
+  /mnt/c/NothingPort/Analysis/NothingProxy
+  /mnt/c/NothingPort/Analysis/NothingExperience
+
+Image files:
+/mnt/c/NothingPort/Asteroids_B4.0/odm.img | 334868480 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/product.img | 2093457408 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/system.img | 1034530816 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/system_dlkm.img | 11825152 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/system_ext.img | 719962112 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/vendor.img | 1650835456 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/vendor_dlkm.img | 38514688 bytes
+
+Extracted directory sizes:
+315M	/mnt/c/NothingPort/Extracted/odm
+3.0G	/mnt/c/NothingPort/Extracted/product
+1.4G	/mnt/c/NothingPort/Extracted/system
+1.2G	/mnt/c/NothingPort/Extracted/system_ext
+2.2G	/mnt/c/NothingPort/Extracted/vendor
+
+Free space on C:
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             953G  611G  343G  65% /mnt/c
+
+
+=================================================================
+SECTION: 01_DEVICE_INFO.txt
+=================================================================
+==================================================
+HOST AND CONNECTED DEVICE
+Generated: Tue Dec 22 22:55:47 +10 2026
+==================================================
+
+WSL / Linux:
+Linux DESKTOP-QHJCVUB 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+Distribution:
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+CPU:
+Architecture:                            x86_64
+CPU(s):                                  8
+On-line CPU(s) list:                     0-7
+Model name:                              AMD Ryzen 7 7800X3D 8-Core Processor
+Thread(s) per core:                      1
+Core(s) per socket:                      8
+Socket(s):                               1
+NUMA node0 CPU(s):                       0-7
+
+Memory:
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       549Mi        14Gi       4.1Mi       155Mi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+
+Storage:
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             953G  611G  343G  65% /mnt/c
+
+ADB detection:
+ADB path: /mnt/c/Program Files (x86)/platform-tools/platform-tools-latest-windows/adb.exe
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+506b5dc0               device product:CPH2569 model:CPH2569 device:OP5953L1 transport_id:1
+
+
+Connected Android device properties (selected non-unique properties):
+ro.product.manufacturer              OnePlus
+ro.product.brand                     OnePlus
+ro.product.model                     CPH2569
+ro.product.device                    OP5953L1
+ro.product.name                      CPH2569
+ro.board.platform                    lahaina
+ro.soc.model                         SM7325
+ro.build.version.release             15
+ro.build.version.sdk                 35
+ro.build.version.security_patch      2026-10-01
+ro.build.display.id                  CPH2569_15.0.0.2001(EX01)
+ro.build.type                        user
+ro.build.tags                        release-keys
+ro.vendor.build.version.sdk          30
+ro.vndk.version                      30
+ro.treble.enabled                    true
+ro.boot.dynamic_partitions           true
+ro.virtual_ab.enabled                true
+ro.boot.slot_suffix                  _a
+ro.boot.hardware                     qcom
+
+Logical partition overview:
+total 0
+drwxr-xr-x 2 root root 1240 2026-12-22 21:02 by-uuid
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.adbd -> /dev/block/dm-45
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.adservices -> /dev/block/dm-59
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.appsearch -> /dev/block/dm-55
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.art -> /dev/block/dm-52
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.cellbroadcast -> /dev/block/dm-57
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.configinfrastructure -> /dev/block/dm-49
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.conscrypt -> /dev/block/dm-64
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.extservices -> /dev/block/dm-51
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.healthfitness -> /dev/block/dm-48
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.ipsec -> /dev/block/dm-47
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.media -> /dev/block/dm-69
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.media.swcodec -> /dev/block/dm-46
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.mediaprovider -> /dev/block/dm-66
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.neuralnetworks -> /dev/block/dm-56
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.ondevicepersonalization -> /dev/block/dm-44
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.os.statsd -> /dev/block/dm-68
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.permission -> /dev/block/dm-43
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.resolv -> /dev/block/dm-41
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.rkpd -> /dev/block/dm-67
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.scheduling -> /dev/block/dm-40
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.sdkext -> /dev/block/dm-39
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.tethering -> /dev/block/dm-38
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 com.android.wifi -> /dev/block/dm-37
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_bigball-verity -> /dev/block/dm-34
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_bigball_a -> /dev/block/dm-13
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_carrier-verity -> /dev/block/dm-29
+lrwxrwxrwx 1 root root   15 1970-01-01 13:32 my_carrier_a -> /dev/block/dm-9
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_company-verity -> /dev/block/dm-28
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_company_a -> /dev/block/dm-11
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_engineering-verity -> /dev/block/dm-27
+lrwxrwxrwx 1 root root   15 1970-01-01 13:32 my_engineering_a -> /dev/block/dm-6
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_heytap-verity -> /dev/block/dm-31
+lrwxrwxrwx 1 root root   15 1970-01-01 13:32 my_heytap_a -> /dev/block/dm-8
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_manifest-verity -> /dev/block/dm-35
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_manifest_a -> /dev/block/dm-14
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_preload-verity -> /dev/block/dm-33
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_preload_a -> /dev/block/dm-12
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_product-verity -> /dev/block/dm-26
+lrwxrwxrwx 1 root root   15 1970-01-01 13:32 my_product_a -> /dev/block/dm-4
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_product_a-cow -> /dev/block/dm-19
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_region-verity -> /dev/block/dm-30
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_region_a -> /dev/block/dm-10
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 my_stock-verity -> /dev/block/dm-32
+lrwxrwxrwx 1 root root   15 1970-01-01 13:32 my_stock_a -> /dev/block/dm-7
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 odm-verity -> /dev/block/dm-25
+lrwxrwxrwx 1 root root   15 1970-01-01 13:32 odm_a -> /dev/block/dm-5
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 odm_a-cow -> /dev/block/dm-20
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 product-verity -> /dev/block/dm-23
+lrwxrwxrwx 1 root root   15 1970-01-01 13:32 product_a -> /dev/block/dm-3
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 product_a-cow -> /dev/block/dm-18
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 system-verity -> /dev/block/dm-21
+lrwxrwxrwx 1 root root   15 1970-01-01 13:32 system_a -> /dev/block/dm-0
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 system_a-cow -> /dev/block/dm-15
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 system_ext-verity -> /dev/block/dm-22
+lrwxrwxrwx 1 root root   15 1970-01-01 13:32 system_ext_a -> /dev/block/dm-1
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 system_ext_a-cow -> /dev/block/dm-16
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 userdata -> /dev/block/dm-71
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 vendor-verity -> /dev/block/dm-24
+lrwxrwxrwx 1 root root   15 1970-01-01 13:32 vendor_a -> /dev/block/dm-2
+lrwxrwxrwx 1 root root   16 1970-01-01 13:32 vendor_a-cow -> /dev/block/dm-17
+
+Installed package names:
+package:com.oplus.framework_bluetooth.overlay
+package:com.oplus.pscanvas
+package:com.oplus.atlas
+package:com.google.android.overlay.modules.permissioncontroller.forframework
+package:com.coloros.ocs.opencapabilityservice
+package:com.oneplus.calculator
+package:net.oneplus.widget
+package:com.android.email.partnerprovider
+package:com.rongcard.eidapi
+package:com.oneplus.gallery
+package:com.qualcomm.qti.cne
+package:com.android.systemui.accessibility.accessibilitymenu
+package:com.android.providers.contacts
+package:com.google.android.apps.nbu.files
+package:com.qualcomm.uimremoteserver
+package:com.oplus.systemui.plugins
+package:com.oplus.cosa
+package:com.android.companiondevicemanager
+package:com.android.cts.priv.ctsshim
+package:com.android.providers.downloads
+package:com.android.bluetoothmidiservice
+package:com.android.credentialmanager
+package:com.oplus.cota
+package:com.google.android.printservice.recommendation
+package:com.google.android.captiveportallogin
+package:com.google.android.networkstack
+package:com.android.keychain
+package:com.google.android.accessibility.switchaccess
+package:com.google.android.overlay.gmsconfig.asi
+package:android.frameworkres.overlay.Network
+package:com.oplus.subsys.plugin
+package:com.android.shell
+package:com.oplus.lfeh
+package:com.google.android.wifi.dialog
+package:com.heytap.cloud
+package:com.google.android.ondevicepersonalization.services
+package:com.google.android.overlay.modules.healthfitness.forframework
+package:com.android.bookmarkprovider
+package:com.oplus.keyguard.clock.magazine
+package:com.oplus.themestore
+package:com.android.DeviceAsWebcam
+package:com.google.android.wifi.resources.overlay.target
+package:com.android.sharedstoragebackup
+package:com.oplus.dmp
+package:com.qualcomm.qti.uimGbaApp
+package:com.android.providers.media
+package:com.android.providers.calendar
+package:com.android.providers.blockednumber
+package:com.google.android.documentsui
+package:com.android.statementservice
+package:com.android.bluetooth.oplus.overlay
+package:com.google.android.safetycore
+package:com.android.proxyhandler
+package:com.google.android.overlay.modules.permissioncontroller
+package:com.oplus.nas
+package:com.google.android.gms.location.history
+package:com.oplus.trafficmonitor
+package:com.google.android.apps.googleassistant
+package:com.qualcomm.location
+package:com.google.android.gm
+package:com.oplus.blur
+package:com.android.carrierdefaultapp
+package:com.coloros.activation
+package:com.nearme.instant.platform
+package:com.android.backupconfirm
+package:com.google.android.apps.tachyon
+package:com.google.android.hotspot2.osulogin
+package:com.oplus.healthservice
+package:com.android.mtp
+package:com.oplus.portrait
+package:com.oplus.appplatform
+package:com.android.safetycenter.resources.overlay
+package:com.heytap.accessory
+package:com.android.theme.font.notoserifsource
+package:com.qualcomm.qti.remoteSimlockAuth
+package:com.oplus.obrain
+package:com.oplus.linker
+package:com.spotify.music
+package:com.oplus.notificationmanager
+package:com.heytap.pictorial
+package:com.google.android.cellbroadcastservice.overlay
+package:com.oplus.framework.rro.oneplus
+package:com.qualcomm.qti.xrcb
+package:com.oplus.consumerIRApp
+package:com.android.systemui.overlay.fingerprint.anim.xw
+package:com.oplus.engineermode
+package:com.coloros.translate
+package:com.google.android.wifi.resources.overlay.common
+package:com.android.internal.systemui.navbar.gestural
+package:com.oplus.pay
+package:com.android.settings.intelligence
+package:com.qualcomm.timeservice
+package:com.google.android.apps.healthdata
+package:com.fido.fido2client
+package:com.oplus.android.overlay.gmsconfig.common
+package:com.qualcomm.wfd.service
+package:com.oneplus.soundrecorder
+package:com.google.android.federatedcompute
+package:vendor.qti.imsrcs
+package:com.google.android.webview
+package:com.google.android.sdksandbox
+package:com.google.android.cellbroadcastservice
+package:com.android.internal.systemui.navbar.threebutton
+package:com.android.egg
+package:com.coloros.colordirectservice
+package:com.android.carrierconfig.overlay.product.platform
+package:com.android.systemui.overlay.fingerprint.anim.jslz
+package:com.oneplus.filemanager
+package:com.google.android.overlay.modules.modulemetadata.forframework
+package:com.android.wifi.resources.overlay.oplus
+package:com.oplus.keyguard.clock.base
+package:com.google.android.packageinstaller
+package:com.android.se
+package:com.oplus.nrMode
+package:com.oplus.sau
+package:com.android.systemui.overlay.fingerprint.anim.halo
+package:com.oakever.tiletrip
+package:com.google.android.apps.youtube.music
+package:com.oplus.sauhelper
+package:com.android.stk
+package:com.oplus.customize.coreapp
+package:com.android.bips
+package:com.qualcomm.qti.telephonyservice
+package:com.google.android.partnersetup
+package:com.oplus.postmanservice
+package:com.google.android.projection.gearhead
+package:com.qualcomm.qti.xrwifi
+package:com.oplus.safecenter
+package:com.coloros.weather.service
+package:com.oplus.metis
+package:com.android.systemui.oplus.res.overlay
+package:com.google.android.feedback
+package:org.codeaurora.ims
+package:com.coloros.childrenspace
+package:com.fido.uafclient
+package:com.google.android.apps.nbu.paisa.user
+package:com.android.devicelockcontroller
+package:android.auto_generated_characteristics_rro
+package:com.google.android.inputmethod.latin
+package:com.coloros.accessibilityassistant
+package:com.oplus.dfs
+package:com.oplus.wallpapers
+package:com.android.providers.downloads.ui
+package:com.android.ons
+package:com.google.android.healthconnect.controller
+package:com.google.android.contactkeys
+package:com.oplus.eid
+package:com.google.android.setupwizard
+package:com.google.android.permissioncontroller.overlay.oplus
+package:com.android.systemui.overlay.fingerprint.anim.fy
+package:com.oplus.appbooster
+package:com.coloros.systemclone
+package:com.coloros.translate.engine
+package:com.oplus.beaconlink
+package:com.android.simappdialog
+package:com.coloros.operationManual
+package:com.android.wallpaper.livepicker
+package:com.android.systemui.overlay.common
+package:com.fido.asm
+package:com.oplus.statistics.rom
+package:com.android.internal.display.cutout.emulation.waterfall
+package:com.oplus.callrecorder
+package:com.google.android.overlay.modules.ext.services
+package:com.oneplus.deskclock
+package:com.oplus.smartengine
+package:com.android.traceur
+package:com.ses.entitlement.o2
+package:com.google.android.apps.messaging
+package:com.oplus.audio.effectcenter
+package:com.oplus.screenrecorder
+package:com.oplus.vdc
+package:com.android.location.fused
+package:com.android.cellbroadcastreceiver
+package:com.google.android.googlequicksearchbox
+package:com.coloros.sceneservice
+package:com.google.android.modulemetadata
+package:com.android.settings.overlay.common
+package:com.oplus.battery
+package:com.google.android.ext.services
+package:com.google.android.configupdater
+package:com.qti.qcc
+package:com.oplus.nfcengineertest
+package:com.google.android.gms.supervision
+package:com.google.android.server.deviceconfig.resources
+package:com.oneplus.account
+package:com.google.android.apps.photos
+package:com.oplus.owkservice
+package:com.qualcomm.qti.workloadclassifier
+package:com.android.internal.display.cutout.emulation.corner
+package:com.google.android.gms
+package:com.oneplus.note
+package:com.oplus.subsys
+package:com.android.printspooler
+package:com.google.android.apps.setupwizard.searchselector
+package:com.qualcomm.qti.uim
+package:com.android.oemextensions
+package:com.google.mainline.telemetry
+package:com.android.microdroid.empty_payload
+package:com.oneplus.brickmode
+package:com.android.systemui.overlay.fingerprint.anim.xklc
+package:com.android.externalstorage
+package:vendor.qti.imsdatachannel
+package:com.android.server.telecom
+package:com.android.carrierconfig.oplus.overlay
+package:com.oplus.mediacontroller
+package:com.android.companiondevicemanager.auto_generated_characteristics_rro
+package:com.oplus.virtualcomm
+package:com.google.android.providers.media.module
+package:com.oplus.pantanal.ums
+package:com.oplus.exserviceui
+package:com.android.systemui.overlay.fingerprint.anim.none
+package:com.oplus.omoji
+package:com.android.calllogbackup
+package:com.qualcomm.atfwd
+package:net.oneplus.forums
+package:com.oplus.logkit
+package:com.google.android.overlay.gmsconfig.comms
+package:com.android.dreams.basic
+package:com.google.android.calendar
+package:com.android.launcher
+package:com.google.android.contacts
+package:com.android.mms.service
+package:com.google.android.cellbroadcastreceiver
+package:com.google.android.photopicker
+package:android.autoinstalls.config.oneplus
+package:oplus
+package:com.android.systemui.overlay.fingerprint.anim.ccyh
+package:com.oplus.aiunit
+package:com.oplus.keyguard.clock.gallery
+package:com.oplus.stdsp
+package:com.google.android.apps.wellbeing
+package:com.qualcomm.qti.devicestatisticsservice
+package:com.android.virtualmachine.res
+package:com.heytap.market
+package:com.google.android.adservices.api
+package:com.oplus.eyeprotect
+package:com.android.inputdevices
+package:com.google.android.appsearch.apk
+package:com.oplus.bttestmode
+package:com.qti.qualcomm.datastatusnotification
+package:com.oplus.securitykeyboard
+package:com.qti.dpmserviceapp
+package:com.google.android.onetimeinitializer
+package:com.google.android.permissioncontroller
+package:com.android.apps.tag
+package:com.oplus.engineernetwork
+package:com.oplus.framework.res.overlay
+package:com.google.android.cellbroadcastreceiver.overlay
+package:com.qualcomm.qti.ims
+package:com.google.android.overlay.modules.documentsui
+package:com.oneplus.oshare
+package:com.android.cellbroadcastreceiver.overlay.common
+package:com.oplus.uiengine
+package:com.oplus.ota
+package:com.coloros.scenemode
+package:com.android.managedprovisioning
+package:com.mediatek.omacp
+package:aon.frameworkres.overlay.display.product
+package:com.microsoftsdk.crossdeviceservicebroker
+package:com.android.nfc
+package:com.android.carrierconfig.overlay.common
+package:com.google.android.gsf
+package:com.oplus.deepthinker
+package:com.heytap.htms
+package:com.oplus.crashbox
+package:com.heytap.colorfulengine
+package:com.android.internal.display.cutout.emulation.double
+package:com.oplus.onetrace
+package:android.connectivity.base.overlay
+package:com.google.android.health.connect.backuprestore
+package:com.android.ser
+
+[SECTION TRUNCATED BY COMPACT REPORT GENERATOR]
+
+
+=================================================================
+SECTION: 02_PARTITIONS.txt
+=================================================================
+==================================================
+IMAGE AND PARTITION INVENTORY
+Generated: Tue Dec 22 22:55:54 +10 2026
+==================================================
+
+All image/archive files:
+/mnt/c/NothingPort/Asteroids_B4.0/odm.img | 334868480 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/product.img | 2093457408 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/system.img | 1034530816 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/system_dlkm.img | 11825152 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/system_ext.img | 719962112 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/vendor.img | 1650835456 bytes
+/mnt/c/NothingPort/Asteroids_B4.0/vendor_dlkm.img | 38514688 bytes
+/mnt/c/NothingPort/Extracted/product/media/bootanimation.zip | 1175392 bytes
+
+Extracted directory sizes:
+315M	/mnt/c/NothingPort/Extracted/odm
+3.0G	/mnt/c/NothingPort/Extracted/product
+1.4G	/mnt/c/NothingPort/Extracted/system
+1.2G	/mnt/c/NothingPort/Extracted/system_ext
+2.2G	/mnt/c/NothingPort/Extracted/vendor
+
+Image filesystem signatures:
+
+--- /mnt/c/NothingPort/Asteroids_B4.0/odm.img ---
+/mnt/c/NothingPort/Asteroids_B4.0/odm.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=B067CD03-F188-2D5B-9D13-310DB6ECA74F, incompat: LZ4_0PADDING
+fsck.erofs: unrecognized option '--dump'
+usage: [options] IMAGE
+
+Check erofs filesystem compatibility and integrity of IMAGE, and [options] are:
+ -V                     print the version number of fsck.erofs and exit
+ -d#                    set output message level to # (maximum 9)
+ -p                     print total compression ratio of all files
+ --device=X             specify an extra device to be used together
+ --extract[=X]          check if all files are well encoded, optionally extract to X
+ --help                 display this help and exit
+
+Extraction options (--extract=X is required):
+ --force                allow extracting to root
+ --overwrite            overwrite files that already exist
+ --preserve             extract with the same ownership and permissions as on the filesystem
+                        (default for superuser)
+ --preserve-owner       extract with the same ownership as on the filesystem
+ --preserve-perms       extract with the same permissions as on the filesystem
+ --no-preserve          extract as yourself and apply user's umask on permissions
+                        (default for ordinary users)
+ --no-preserve-owner    extract as yourself
+ --no-preserve-perms    apply user's umask when extracting permissions
+
+Supported algorithms are: lz4, lz4hc, lzma, deflate, libdeflate
+
+--- /mnt/c/NothingPort/Asteroids_B4.0/product.img ---
+/mnt/c/NothingPort/Asteroids_B4.0/product.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=5DA58626-0314-505A-A802-9216FCECFDA6, incompat: LZ4_0PADDING
+fsck.erofs: unrecognized option '--dump'
+usage: [options] IMAGE
+
+Check erofs filesystem compatibility and integrity of IMAGE, and [options] are:
+ -V                     print the version number of fsck.erofs and exit
+ -d#                    set output message level to # (maximum 9)
+ -p                     print total compression ratio of all files
+ --device=X             specify an extra device to be used together
+ --extract[=X]          check if all files are well encoded, optionally extract to X
+ --help                 display this help and exit
+
+Extraction options (--extract=X is required):
+ --force                allow extracting to root
+ --overwrite            overwrite files that already exist
+ --preserve             extract with the same ownership and permissions as on the filesystem
+                        (default for superuser)
+ --preserve-owner       extract with the same ownership as on the filesystem
+ --preserve-perms       extract with the same permissions as on the filesystem
+ --no-preserve          extract as yourself and apply user's umask on permissions
+                        (default for ordinary users)
+ --no-preserve-owner    extract as yourself
+ --no-preserve-perms    apply user's umask when extracting permissions
+
+Supported algorithms are: lz4, lz4hc, lzma, deflate, libdeflate
+
+--- /mnt/c/NothingPort/Asteroids_B4.0/system.img ---
+/mnt/c/NothingPort/Asteroids_B4.0/system.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=15B5426E-C0BD-F354-8EC8-2BF5DBA977C1, incompat: LZ4_0PADDING
+fsck.erofs: unrecognized option '--dump'
+usage: [options] IMAGE
+
+Check erofs filesystem compatibility and integrity of IMAGE, and [options] are:
+ -V                     print the version number of fsck.erofs and exit
+ -d#                    set output message level to # (maximum 9)
+ -p                     print total compression ratio of all files
+ --device=X             specify an extra device to be used together
+ --extract[=X]          check if all files are well encoded, optionally extract to X
+ --help                 display this help and exit
+
+Extraction options (--extract=X is required):
+ --force                allow extracting to root
+ --overwrite            overwrite files that already exist
+ --preserve             extract with the same ownership and permissions as on the filesystem
+                        (default for superuser)
+ --preserve-owner       extract with the same ownership as on the filesystem
+ --preserve-perms       extract with the same permissions as on the filesystem
+ --no-preserve          extract as yourself and apply user's umask on permissions
+                        (default for ordinary users)
+ --no-preserve-owner    extract as yourself
+ --no-preserve-perms    apply user's umask when extracting permissions
+
+Supported algorithms are: lz4, lz4hc, lzma, deflate, libdeflate
+
+--- /mnt/c/NothingPort/Asteroids_B4.0/system_dlkm.img ---
+/mnt/c/NothingPort/Asteroids_B4.0/system_dlkm.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=A769A7B9-0721-4754-B4DF-5B05124DCDD0
+fsck.erofs: unrecognized option '--dump'
+usage: [options] IMAGE
+
+Check erofs filesystem compatibility and integrity of IMAGE, and [options] are:
+ -V                     print the version number of fsck.erofs and exit
+ -d#                    set output message level to # (maximum 9)
+ -p                     print total compression ratio of all files
+ --device=X             specify an extra device to be used together
+ --extract[=X]          check if all files are well encoded, optionally extract to X
+ --help                 display this help and exit
+
+Extraction options (--extract=X is required):
+ --force                allow extracting to root
+ --overwrite            overwrite files that already exist
+ --preserve             extract with the same ownership and permissions as on the filesystem
+                        (default for superuser)
+ --preserve-owner       extract with the same ownership as on the filesystem
+ --preserve-perms       extract with the same permissions as on the filesystem
+ --no-preserve          extract as yourself and apply user's umask on permissions
+                        (default for ordinary users)
+ --no-preserve-owner    extract as yourself
+ --no-preserve-perms    apply user's umask when extracting permissions
+
+Supported algorithms are: lz4, lz4hc, lzma, deflate, libdeflate
+
+--- /mnt/c/NothingPort/Asteroids_B4.0/system_ext.img ---
+/mnt/c/NothingPort/Asteroids_B4.0/system_ext.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=24CD61BF-D789-115A-A6C2-B4812EF4AA18, incompat: LZ4_0PADDING
+fsck.erofs: unrecognized option '--dump'
+usage: [options] IMAGE
+
+Check erofs filesystem compatibility and integrity of IMAGE, and [options] are:
+ -V                     print the version number of fsck.erofs and exit
+ -d#                    set output message level to # (maximum 9)
+ -p                     print total compression ratio of all files
+ --device=X             specify an extra device to be used together
+ --extract[=X]          check if all files are well encoded, optionally extract to X
+ --help                 display this help and exit
+
+Extraction options (--extract=X is required):
+ --force                allow extracting to root
+ --overwrite            overwrite files that already exist
+ --preserve             extract with the same ownership and permissions as on the filesystem
+                        (default for superuser)
+ --preserve-owner       extract with the same ownership as on the filesystem
+ --preserve-perms       extract with the same permissions as on the filesystem
+ --no-preserve          extract as yourself and apply user's umask on permissions
+                        (default for ordinary users)
+ --no-preserve-owner    extract as yourself
+ --no-preserve-perms    apply user's umask when extracting permissions
+
+Supported algorithms are: lz4, lz4hc, lzma, deflate, libdeflate
+
+--- /mnt/c/NothingPort/Asteroids_B4.0/vendor.img ---
+/mnt/c/NothingPort/Asteroids_B4.0/vendor.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=6561FF44-2293-D058-B315-89180A999B34, incompat: LZ4_0PADDING
+fsck.erofs: unrecognized option '--dump'
+usage: [options] IMAGE
+
+Check erofs filesystem compatibility and integrity of IMAGE, and [options] are:
+ -V                     print the version number of fsck.erofs and exit
+ -d#                    set output message level to # (maximum 9)
+ -p                     print total compression ratio of all files
+ --device=X             specify an extra device to be used together
+ --extract[=X]          check if all files are well encoded, optionally extract to X
+ --help                 display this help and exit
+
+Extraction options (--extract=X is required):
+ --force                allow extracting to root
+ --overwrite            overwrite files that already exist
+ --preserve             extract with the same ownership and permissions as on the filesystem
+                        (default for superuser)
+ --preserve-owner       extract with the same ownership as on the filesystem
+ --preserve-perms       extract with the same permissions as on the filesystem
+ --no-preserve          extract as yourself and apply user's umask on permissions
+                        (default for ordinary users)
+ --no-preserve-owner    extract as yourself
+ --no-preserve-perms    apply user's umask when extracting permissions
+
+Supported algorithms are: lz4, lz4hc, lzma, deflate, libdeflate
+
+--- /mnt/c/NothingPort/Asteroids_B4.0/vendor_dlkm.img ---
+/mnt/c/NothingPort/Asteroids_B4.0/vendor_dlkm.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=59909FFF-F47B-5F52-ABB5-537493F5A654, incompat: LZ4_0PADDING
+fsck.erofs: unrecognized option '--dump'
+usage: [options] IMAGE
+
+Check erofs filesystem compatibility and integrity of IMAGE, and [options] are:
+ -V                     print the version number of fsck.erofs and exit
+ -d#                    set output message level to # (maximum 9)
+ -p                     print total compression ratio of all files
+ --device=X             specify an extra device to be used together
+ --extract[=X]          check if all files are well encoded, optionally extract to X
+ --help                 display this help and exit
+
+Extraction options (--extract=X is required):
+ --force                allow extracting to root
+ --overwrite            overwrite files that already exist
+ --preserve             extract with the same ownership and permissions as on the filesystem
+                        (default for superuser)
+ --preserve-owner       extract with the same ownership as on the filesystem
+ --preserve-perms       extract with the same permissions as on the filesystem
+ --no-preserve          extract as yourself and apply user's umask on permissions
+                        (default for ordinary users)
+ --no-preserve-owner    extract as yourself
+ --no-preserve-perms    apply user's umask when extracting permissions
+
+Supported algorithms are: lz4, lz4hc, lzma, deflate, libdeflate
+
+
+=================================================================
+SECTION: 04_APK_PERMISSIONS.txt
+=================================================================
+==================================================
+DECODED APK MANIFESTS AND PERMISSIONS
+Generated: Tue Dec 22 22:56:03 +10 2026
+==================================================
+
+
+##################################################
+FILE: /mnt/c/NothingPort/Analysis/NothingExperience/AndroidManifest.xml
+##################################################
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:sharedUserId="android.uid.system" coreApp="true" package="com.nothing.experience" platformBuildVersionCode="36" platformBuildVersionName="16">
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+<uses-permission android:name="android.permission.LOCAL_MAC_ADDRESS"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<permission android:name="com.nothing.experience.PERMISSION" android:protectionLevel="signature|preinstalled"/>
+
+Components:
+<provider android:authorities="com.nothing.experience" android:exported="true" android:initOrder="3" android:multiprocess="false" android:name=".datas.EventProvider" android:singleUser="true"/
+<receiver android:enabled="true" android:exported="true" android:name="com.nothing.experience.BootReceiver" android:permission="nothing.permission.NT_BOOT_COMPLETED"
+<service android:exported="false" android:name="com.nothing.experience.ActiveJobService" android:permission="android.permission.BIND_JOB_SERVICE"/
+
+##################################################
+FILE: /mnt/c/NothingPort/Analysis/NothingLauncher3/AndroidManifest.xml
+##################################################
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.nothing.launcher" platformBuildVersionCode="35" platformBuildVersionName="15">
+<uses-permission android:name="android.permission.READ_WALLPAPER_INTERNAL"/>
+<uses-permission android:name="com.nothing.weather.permission.ACCESS_WEATHER_INFO"/>
+<uses-permission android:name="com.nothing.blurwallpaper.AtmosphereProvider"/>
+<uses-permission android:name="android.permission.BIND_WALLPAPER"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_CONTEXTUAL_SEARCH"/>
+<uses-permission android:name="com.nothing.search.PERMISSION_BIND_SEARCH_UI_SERVICE"/>
+<uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+<uses-permission android:name="com.nothing.universal.search.permission.WRITE_ESSENTIAL_SEARCH_ENGINE" android:protectionLevel="signatureOrSystem"/>
+<uses-permission android:name="com.nothing.essential.search.permission.ACCESS_SHARE_INFO"/>
+<permission android:description="@string/permdesc_access_share_provider" android:label="@string/permlab_access_share_provider" android:name="com.nothing.launcher.permission.ACCESS_SHARE_INFO" android:protectionLevel="normal"/>
+<permission android:name="com.nothing.launcher.permission.RECEIVE_LAUNCH_BROADCASTS" android:protectionLevel="signature"/>
+<permission android:name="com.nothing.launcher.permission.RECEIVE_FIRST_LOAD_BROADCAST" android:protectionLevel="signatureOrSystem"/>
+<uses-permission android:name="android.permission.CALL_PHONE"/>
+<uses-permission android:name="android.permission.SET_WALLPAPER"/>
+<uses-permission android:name="android.permission.SET_WALLPAPER_HINTS"/>
+<uses-permission android:name="android.permission.VIBRATE"/>
+<uses-permission android:name="android.permission.BIND_APPWIDGET"/>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.BROADCAST_STICKY"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<uses-permission android:name="{packageName}.permission.READ_SETTINGS"/>
+<uses-permission android:name="{packageName}.permission.READ_SETTINGS"/>
+<uses-permission android:name="{packageName}permission.WRITE_SETTINGS"/>
+<uses-permission android:name="{packageName}.permission.WRITE_SETTINGS"/>
+<uses-permission android:name="{packageName}.permission.RECEIVE_LAUNCH_BROADCASTS"/>
+<uses-permission android:name="{packageName}.permission.RECEIVE_FIRST_LOAD_BROADCAST"/>
+<uses-permission android:name="com.nothing.universal.search.permission.WRITE_SEARCH_SWITCH_SETTINGS"/>
+<uses-permission android:name="android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS"/>
+<uses-permission android:name="android.permission.CONTROL_REMOTE_APP_TRANSITION_ANIMATIONS"/>
+<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+<uses-permission android:name="android.permission.START_TASKS_FROM_RECENTS"/>
+<uses-permission android:name="android.permission.REMOVE_TASKS"/>
+<uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+<uses-permission android:name="android.permission.MANAGE_ACTIVITY_TASKS"/>
+<uses-permission android:name="android.permission.INTERNAL_SYSTEM_WINDOW"/>
+<uses-permission android:name="android.permission.STATUS_BAR"/>
+<uses-permission android:name="android.permission.STATUS_BAR_SERVICE"/>
+<uses-permission android:name="android.permission.STOP_APP_SWITCHES"/>
+<uses-permission android:name="android.permission.SET_ORIENTATION"/>
+<uses-permission android:name="android.permission.READ_FRAME_BUFFER"/>
+<uses-permission android:name="android.permission.MANAGE_ACCESSIBILITY"/>
+<uses-permission android:name="android.permission.MONITOR_INPUT"/>
+<uses-permission android:name="android.permission.ALLOW_SLIPPERY_TOUCHES"/>
+<uses-permission android:name="android.permission.ACCESS_SHORTCUTS"/>
+<uses-permission android:name="android.permission.SYSTEM_APPLICATION_OVERLAY"/>
+<uses-permission android:name="android.permission.ACCESS_HIDDEN_PROFILES_FULL"/>
+<permission android:name="com.nothing.launcher.permission.START_WIDGET_PICKER_ACTIVITY" android:protectionLevel="privileged|signature"/>
+<uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+<uses-permission android:name="android.permission.READ_DEVICE_CONFIG"/>
+<uses-permission android:name="android.permission.ROTATE_SURFACE_FLINGER"/>
+<uses-permission android:name="android.permission.WAKEUP_SURFACE_FLINGER"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<permission android:description="@string/permdesc_read_settings" android:label="@string/permlab_read_settings" android:name="com.nothing.launcher.permission.READ_SETTINGS" android:protectionLevel="signatureOrSystem"/>
+<permission android:description="@string/permdesc_write_settings" android:label="@string/permlab_write_settings" android:name="com.nothing.launcher.permission.WRITE_SETTINGS" android:protectionLevel="signatureOrSystem"/>
+<uses-permission android:name="com.nothing.launcher.permission.READ_SETTINGS"/>
+<uses-permission android:name="com.nothing.launcher.permission.WRITE_SETTINGS"/>
+<uses-permission android:name="com.nothing.gallery.permission.THUMBNAIL"/>
+<uses-permission android:name="com.android.soundrecorder.permission.ACCESS_RECORD"/>
+<uses-permission android:name="com.nothing.systemui.qs.WIDGET_PROVIDER"/>
+<uses-feature android:name="com.nothing.feature.OS.V2_5_Beta2" android:required="true"/>
+<uses-permission android:name="com.nothing.experience.PERMISSION"/>
+<uses-permission android:name="com.nothing.proxy.permission.ENABLE"/>
+<uses-permission android:name="android.permission.WAKE_LOCK"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.READ_SETTINGS"/>
+<uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+<uses-permission android:name="com.nothing.soundrecorder.permission.RECORD"/>
+<permission android:name="com.nothing.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+<uses-permission android:name="com.nothing.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+<uses-permission android:name="android.permission.CAPTURE_BLACKOUT_CONTENT"/>
+<uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+<uses-permission android:name="android.permission.UPDATE_DOMAIN_VERIFICATION_USER_SELECTION"/>
+<uses-permission android:name="android.permission.MANAGE_KEY_GESTURES"/>
+<uses-permission android:name="android.permission.MANAGE_DISPLAYS"/>
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+<uses-permission android:name="com.nothing.permission.BIND_CARD_SERVICE"/>
+
+Components:
+<activity android:autoRemoveFromRecents="true" android:exported="true" android:label="@string/settings_button_text" android:name="com.nothing.launcher.setting.homesettings.HomeSettingsActivity" android:screenOrientation="portrait" android:theme="@style/NTHomeSettings"
+<activity-alias android:name="com.android.launcher3.settings.SettingsActivity" android:targetActivity="com.nothing.launcher.setting.homesettings.HomeSettingsActivity"/
+<activity android:autoRemoveFromRecents="true" android:exported="false" android:name="com.nothing.launcher.search.SearchBoardActivity" android:screenOrientation="portrait" android:theme="@style/Theme.NTUniversalSpaceBoard"
+<activity android:autoRemoveFromRecents="true" android:exported="true" android:label="@string/nothing_wallpaper_style_customisation" android:launchMode="singleTask" android:name="com.nothing.launcher.setting.wallpaper.CustomisationSettingsActivity" android:resizeableActivity="false" android:screenOrientation="portrait" android:theme="@style/NTHomeSettings"
+<activity-alias android:exported="true" android:name="com.nothing.stylesetting.wallpaper.NothingWallpaperStyleActivity" android:targetActivity="com.nothing.launcher.setting.wallpaper.CustomisationSettingsActivity"/
+<activity android:autoRemoveFromRecents="true" android:exported="true" android:label="@string/nothing_wallpaper_style_appicon_title" android:launchMode="singleTop" android:name="com.nothing.launcher.setting.iconpack.IconPackPickerActivity" android:resizeableActivity="false" android:screenOrientation="portrait" android:theme="@style/NTHomeSettings"
+<activity android:autoRemoveFromRecents="true" android:exported="true" android:label="@string/home_cus_layout_title" android:launchMode="singleTop" android:name="com.nothing.launcher.setting.screenlayout.ScreenLayoutConfigActivity" android:resizeableActivity="false" android:screenOrientation="portrait" android:theme="@style/NTHomeSettings"
+<activity android:autoRemoveFromRecents="true" android:exported="false" android:label="@string/all_app_setting_top_title" android:launchMode="singleTask" android:name="com.nothing.launcher.setting.allapp.AllAppSettingsActivity" android:resizeableActivity="false" android:screenOrientation="portrait" android:theme="@style/NTHomeSettings"
+<provider android:authorities="com.nothing.launcher.share" android:exported="true" android:name="com.nothing.launcher.share.LauncherShareProvider" android:permission="com.nothing.launcher.permission.ACCESS_SHARE_INFO"/
+<activity android:exported="true" android:name="com.nothing.launcher.search.es.DebugESFeatureActivity" android:screenOrientation="portrait" android:theme="@style/HomePageTheme" android:windowSoftInputMode="adjustResize"
+<activity android:clearTaskOnLaunch="true" android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:enabled="true" android:exported="true" android:launchMode="singleTask" android:name="com.android.searchlauncher.SearchLauncher" android:resizeableActivity="true" android:resumeWhilePausing="true" android:screenOrientation="portrait" android:stateNotNeeded="true" android:taskAffinity="" android:theme="@style/LauncherTheme" android:windowSoftInputMode="adjustPan"
+<service android:directBootAware="true" android:exported="true" android:name="com.android.quickstep.TouchInteractionService" android:permission="android.permission.STATUS_BAR_SERVICE"
+<activity android:clearTaskOnLaunch="true" android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:enableOnBackInvokedCallback="false" android:excludeFromRecents="true" android:launchMode="singleTask" android:name="com.android.quickstep.RecentsActivity" android:resizeableActivity="true" android:resumeWhilePausing="true" android:screenOrientation="behind" android:stateNotNeeded="true" android:taskAffinity="" android:theme="@style/LauncherTheme"/
+<provider android:authorities="com.nothing.launcher" android:exported="true" android:grantUriPermissions="true" android:multiprocess="true" android:name="com.android.quickstep.LauncherSearchIndexablesProvider" android:permission="android.permission.READ_SEARCH_INDEXABLES"
+<provider android:authorities="com.nothing.launcher.overview.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider"
+<activity android:clearTaskOnLaunch="true" android:exported="false" android:launchMode="singleTask" android:name="com.android.launcher3.proxy.ProxyActivityStarter" android:theme="@style/ProxyActivityStarterTheme"/
+<activity-alias android:exported="true" android:name="com.nothing.launcher.SearchAppJumpProxy" android:permission="com.nothing.launcher.permission.ACCESS_SHARE_INFO" android:targetActivity="com.android.launcher3.proxy.ProxyActivityStarter"
+<activity android:autoRemoveFromRecents="true" android:configChanges="orientation" android:excludeFromRecents="true" android:exported="true" android:label="@string/gesture_tutorial_title" android:name="com.android.quickstep.interaction.GestureSandboxActivity" android:theme="@style/GestureTutorialActivity"
+<activity android:autoRemoveFromRecents="true" android:excludeFromRecents="true" android:exported="true" android:label="@string/allset_title" android:name="com.android.quickstep.interaction.AllSetActivity" android:permission="android.permission.REBOOT" android:theme="@style/AllSetTheme"
+<activity android:autoRemoveFromRecents="true" android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTop" android:name="com.android.launcher3.WidgetPickerActivity" android:permission="com.nothing.launcher.permission.START_WIDGET_PICKER_ACTIVITY" android:showOnLockScreen="true" android:theme="@style/WidgetPickerActivityTheme"
+<receiver android:exported="true" android:name="com.android.launcher3.SessionCommitReceiver"
+<receiver android:exported="true" android:name="com.android.launcher3.AppWidgetsRestoredReceiver"
+<service android:exported="true" android:label="@string/notification_dots_service_title" android:name="com.android.launcher3.notification.NotificationListener" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+<activity android:autoRemoveFromRecents="true" android:excludeFromRecents="true" android:exported="true" android:name="com.android.launcher3.dragndrop.AddItemActivity" android:theme="@style/AddItemActivityTheme"
+<activity android:autoRemoveFromRecents="true" android:excludeFromRecents="true" android:exported="true" android:label="@string/ps_edit_private_apps" android:launchMode="singleTask" android:name="com.nothing.launcher.privatespace.edit.EditPrivateAppsActivity" android:resizeableActivity="false" android:screenOrientation="portrait" android:theme="@style/EditPrivateAppActivityStyle"
+<provider android:authorities="com.nothing.launcher.settings" android:exported="true" android:name="com.android.launcher3.LauncherProvider" android:readPermission="com.nothing.launcher.permission.READ_SETTINGS" android:writePermission="com.nothing.launcher.permission.WRITE_SETTINGS"/
+<provider android:authorities="com.nothing.launcher.grid_control" android:exported="true" android:name="com.android.launcher3.graphics.LauncherCustomizationProvider" android:permission="android.permission.BIND_WALLPAPER"/
+<provider android:authorities="com.nothing.launcher.TestInfo" android:enabled="false" android:exported="true" android:name="com.android.launcher3.testing.TestInformationProvider" android:readPermission="android.permission.WRITE_SECURE_SETTINGS" android:writePermission="android.permission.WRITE_SECURE_SETTINGS"/
+<activity android:enabled="true" android:exported="true" android:launchMode="singleTop" android:name="com.android.launcher3.secondarydisplay.SecondaryDisplayLauncher" android:theme="@style/AppTheme"
+<service android:directBootAware="false" android:enabled="@bool/enable_system_alarm_service_default" android:exported="false" android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"/
+<service android:directBootAware="false" android:enabled="@bool/enable_system_job_service_default" android:exported="true" android:name="androidx.work.impl.background.systemjob.SystemJobService" android:permission="android.permission.BIND_JOB_SERVICE"/
+<service android:directBootAware="false" android:enabled="@bool/enable_system_foreground_service_default" android:exported="false" android:name="androidx.work.impl.foreground.SystemForegroundService"/
+<receiver android:directBootAware="false" android:enabled="true" android:exported="false" android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"/
+<receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+<receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+<receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+<receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+<receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+<receiver android:directBootAware="false" android:enabled="@bool/enable_system_alarm_service_default" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+<receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver" android:permission="android.permission.DUMP"
+<activity android:excludeFromRecents="true" android:name="androidx.slice.compat.SlicePermissionActivity"/
+<service android:directBootAware="true" android:exported="false" android:name="androidx.room.MultiInstanceInvalidationService"/
+<receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP"
+<activity android:excludeFromRecents="true" android:launchMode="singleInstancePerTask" android:name="com.android.wm.shell.desktopmode.DesktopWallpaperActivity" android:showForAllUsers="true" android:theme="@style/DesktopWallpaperTheme"/
+<activity android:excludeFromRecents="true" android:exported="true" android:name="com.android.wm.shell.bubbles.shortcut.ShowBubblesActivity" android:theme="@android:style/Theme.NoDisplay"
+
+##################################################
+FILE: /mnt/c/NothingPort/Analysis/NothingProxy/AndroidManifest.xml
+##################################################
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:sharedUserId="android.uid.system" package="com.nothing.proxy" platformBuildVersionCode="36" platformBuildVersionName="16">
+<permission android:name="com.nothing.proxy.permission.ENABLE" android:protectionLevel="signature|preinstalled"/>
+<uses-permission android:name="android.permission.DEVICE_POWER"/>
+<uses-permission android:name="android.permission.READ_DEVICE_CONFIG"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+<uses-permission android:name="android.permission.MODIFY_PHONE_STATE"/>
+<uses-permission android:name="com.nothing.experience.PERMISSION"/>
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"/>
+<uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+<uses-permission android:name="android.permission.BLUETOOTH"/>
+<uses-permission android:name="android.permission.SET_WALLPAPER_COMPONENT"/>
+<uses-permission android:name="android.permission.MANAGE_MEDIA_PROJECTION"/>
+<uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED"/>
+<uses-permission android:name="android.permission.FORCE_STOP_PACKAGES"/>
+<uses-permission android:name="android.permission.DELETE_PACKAGES"/>
+<uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+<uses-permission android:name="android.permission.CONTROL_INCALL_EXPERIENCE"/>
+<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.MANAGE_APP_OPS_MODES"/>
+<uses-permission android:name="android.permission.MANAGE_USERS"/>
+<uses-permission android:name="android.permission.MAINLINE_NETWORK_STACK"/>
+<uses-permission android:name="android.permission.NETWORK_SETTINGS"/>
+<uses-permission android:name="android.permission.OVERRIDE_WIFI_CONFIG"/>
+<permission android:name="com.nothing.proxy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+<uses-permission android:name="com.nothing.proxy.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+<uses-permission android:name="android.permission.WAKE_LOCK"/>
+<uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+
+Components:
+<provider android:authorities="com.nothing.proxy.onlineconfig.provider" android:directBootAware="true" android:exported="true" android:name="com.nothing.proxy.onlineconfig.ConfigProvider"/
+<provider android:authorities="com.nothing.proxy.sleeptight.provider" android:directBootAware="true" android:exported="true" android:name="com.nothing.proxy.sleeptight.DataProvider"/
+<service android:exported="true" android:name="com.nothing.proxy.NothingService" android:permission="com.nothing.proxy.permission.ENABLE"
+<service android:directBootAware="true" android:name="com.nothing.proxy.power.BatteryHealthService"/
+<service android:exported="false" android:name="com.nothing.proxy.onlineconfig.ConfigJobService" android:permission="android.permission.BIND_JOB_SERVICE"/
+<service android:exported="false" android:name="com.nothing.proxy.experience.DailyJobService" android:permission="android.permission.BIND_JOB_SERVICE"/
+<service android:exported="false" android:name="com.nothing.proxy.periodic.DataJobService" android:permission="android.permission.BIND_JOB_SERVICE"/
+<service android:exported="true" android:name="com.nothing.proxy.wifi.NothingWifiTrackService" android:persistent="true"
+<service android:exported="true" android:name="com.nothing.proxy.wifi.NothingP2pMonitor" android:persistent="true"
+<service android:exported="true" android:name="com.nothing.proxy.bt.BluetoothTrackService" android:persistent="true"
+<receiver android:directBootAware="true" android:exported="true" android:name="com.nothing.proxy.BootReceiver" android:permission="nothing.permission.NT_BOOT_COMPLETED"
+<receiver android:exported="true" android:name="com.nothing.proxy.LocaleReceiver"
+<receiver android:exported="true" android:name="com.nothing.proxy.sleeptight.NotificationBroadcastReceiver"
+<receiver android:exported="true" android:name="com.nothing.proxy.power.NotificationBroadcastReceiver"
+<receiver android:exported="true" android:name="com.nothing.proxy.other.OtherReceiver"
+<provider android:authorities="com.nothing.proxy.kafka.provider" android:directBootAware="true" android:exported="true" android:name="com.nothing.proxy.kafka.EventProvider" android:protectionLevel="signature"/
+<activity android:excludeFromRecents="true" android:exported="true" android:launchMode="singleInstance" android:name="com.nothing.proxy.other.DisclaimerActivity" android:theme="@style/Theme.DisclaimerDialog"
+<provider android:authorities="com.nothing.proxy.os.provider" android:exported="true" android:name="com.nothing.proxy.os.NtProvider" android:permission="com.nothing.proxy.permission.ENABLE"/
+<service an
+
+[SECTION TRUNCATED BY COMPACT REPORT GENERATOR]
+
+
+=================================================================
+SECTION: 06_VINTF_HAL.txt
+=================================================================
+==================================================
+VINTF MANIFESTS AND COMPATIBILITY MATRICES
+Generated: Tue Dec 22 22:56:04 +10 2026
+==================================================
+
+
+### ROOT: /mnt/c/NothingPort/Extracted/system
+
+----- /mnt/c/NothingPort/Extracted/system/system/etc/vintf/compatibility_matrix.202404.xml -----
+<compatibility-matrix version="9.0" type="framework" level="202404">
+    <hal format="aidl">
+        <name>android.hardware.audio.core</name>
+        <version>1-2</version>
+        <interface>
+            <name>IConfig</name>
+            <instance>default</instance>
+        <interface>
+            <name>IModule</name>
+            <instance>a2dp</instance>
+            <instance>bluetooth</instance>
+            <instance>default</instance>
+            <instance>hearing_aid</instance>
+            <instance>msd</instance>
+            <instance>r_submix</instance>
+            <instance>stub</instance>
+            <instance>usb</instance>
+    <hal format="aidl">
+        <name>android.hardware.audio.effect</name>
+        <version>1-2</version>
+        <interface>
+            <name>IFactory</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.audio.sounddose</name>
+        <version>1-3</version>
+        <interface>
+            <name>ISoundDoseFactory</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.authsecret</name>
+        <interface>
+            <name>IAuthSecret</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.audiocontrol</name>
+        <version>2-4</version>
+        <interface>
+            <name>IAudioControl</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.can</name>
+        <interface>
+            <name>ICanController</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.evs</name>
+        <version>1-2</version>
+        <interface>
+            <name>IEvsEnumerator</name>
+    <hal format="aidl">
+        <name>android.hardware.automotive.ivn</name>
+        <interface>
+            <name>IIvnAndroidDevice</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.occupant_awareness</name>
+        <interface>
+            <name>IOccupantAwareness</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.remoteaccess</name>
+        <version>1-2</version>
+        <interface>
+            <name>IRemoteAccess</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.vehicle</name>
+        <version>1-3</version>
+        <interface>
+            <name>IVehicle</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.biometrics.face</name>
+        <version>3-4</version>
+        <interface>
+            <name>IFace</name>
+            <instance>default</instance>
+            <instance>virtual</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.biometrics.fingerprint</name>
+        <version>3-4</version>
+        <interface>
+            <name>IFingerprint</name>
+            <instance>default</instance>
+            <instance>virtual</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth</name>
+        <interface>
+            <name>IBluetoothHci</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.audio</name>
+        <version>3-4</version>
+        <interface>
+            <name>IBluetoothAudioProviderFactory</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.finder</name>
+        <interface>
+            <name>IBluetoothFinder</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.lmp_event</name>
+        <interface>
+            <name>IBluetoothLmpEvent</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.ranging</name>
+        <interface>
+            <name>IBluetoothChannelSounding</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.boot</name>
+        <interface>
+            <name>IBootControl</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.broadcastradio</name>
+        <version>1-2</version>
+        <interface>
+            <name>IBroadcastRadio</name>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.camera.provider</name>
+        <version>1-3</version>
+        <interface>
+            <name>ICameraProvider</name>
+    <hal format="aidl">
+        <name>android.hardware.cas</name>
+        <interface>
+            <name>IMediaCasService</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.confirmationui</name>
+        <interface>
+            <name>IConfirmationUI</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.contexthub</name>
+        <version>3</version>
+        <interface>
+            <name>IContextHub</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.drm</name>
+        <interface>
+            <name>IDrmFactory</name>
+    <hal format="aidl">
+        <name>android.hardware.dumpstate</name>
+        <interface>
+            <name>IDumpstateDevice</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.gatekeeper</name>
+        <interface>
+            <name>IGatekeeper</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.gnss</name>
+        <version>2-4</version>
+        <interface>
+            <name>IGnss</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.graphics.allocator</name>
+        <version>1-2</version>
+        <interface>
+            <name>IAllocator</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.graphics.composer3</name>
+        <version>3</version>
+        <interface>
+            <name>IComposer</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.health</name>
+        <version>3</version>
+        <interface>
+            <name>IHealth</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.health.storage</name>
+        <interface>
+            <name>IStorage</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.identity</name>
+        <version>1-5</version>
+        <interface>
+            <name>IIdentityCredentialStore</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.input.processor</name>
+        <interface>
+            <name>IInputProcessor</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.ir</name>
+        <interface>
+            <name>IConsumerIr</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.light</name>
+        <version>2</version>
+        <interface>
+            <name>ILights</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.macsec</name>
+        <interface>
+            <name>IMacsecPskPlugin</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.media.c2</name>
+        <interface>
+            <name>IComponentStore</name>
+    <hal format="aidl">
+        <name>android.hardware.memtrack</name>
+        <interface>
+            <name>IMemtrack</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.net.nlinterceptor</name>
+        <interface>
+            <name>IInterceptor</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.neuralnetworks</name>
+        <version>1-4</version>
+        <interface>
+            <name>IDevice</name>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.nfc</name>
+        <interface>
+            <name>INfc</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.oemlock</name>
+        <interface>
+            <name>IOemLock</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.power</name>
+        <version>5</version>
+        <interface>
+            <name>IPower</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.power.stats</name>
+        <version>2</version>
+        <interface>
+            <name>IPowerStats</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.radio.config</name>
+        <version>3</version>
+        <interface>
+            <name>IRadioConfig</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.radio.data</name>
+        <version>3</version>
+        <interface>
+            <name>IRadioData</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+            <instance>slot3</instance>
+    <hal format="aidl">
+        <name>android.hardware.radio.ims</name>
+        <version>2</version>
+        <interface>
+            <name>IRadioIms</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+            <instance>slot3</instance>
+    <hal format="aidl">
+        <name>android.hardware.radio.ims.media</name>
+        <version>2</version>
+        <interface>
+            <name>IImsMedia</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.radio.messaging</name>
+        <version>3</version>
+        <interface>
+            <name>IRadioMessaging</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+            <instance>slot3</instance>
+    <hal format="aidl">
+        <name>android.hardware.radio.modem</name>
+        <version>3</version>
+        <interface>
+            <name>IRadioModem</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+            <instance>slot3</instance>
+    <hal format="aidl">
+        <name>android.hardware.radio.network</name>
+        <version>3</version>
+        <interface>
+            <name>IRadioNetwork</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+            <instance>slot3</instance>
+    <hal format="aidl">
+        <name>android.hardware.radio.sap</name>
+        <interface>
+            <name>ISap</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+            <instance>slot3</instance>
+    <hal format="aidl">
+        <name>android.hardware.radio.sim</name>
+        <version>3</version>
+        <interface>
+            <name>IRadioSim</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+            <instance>slot3</instance>
+    <hal format="aidl">
+        <name>android.hardware.radio.voice</name>
+        <version>3</version>
+        <interface>
+            <name>IRadioVoice</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+            <instance>slot3</instance>
+    <hal format="aidl">
+        <name>android.hardware.rebootescrow</name>
+        <interface>
+            <name>IRebootEscrow</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.secure_element</name>
+        <interface>
+            <name>ISecureElement</name>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.security.authgraph</name>
+        <interface>
+            <name>IAuthGraphKeyExchange</name>
+            <instance>nonsecure</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.security.keymint</name>
+        <version>1-3</version>
+        <interface>
+            <name>IKeyMintDevice</name>
+            <instance>default</instance>
+            <instance>strongbox</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.security.keymint</name>
+        <version>1-3</version>
+        <interface>
+            <name>IRemotelyProvisionedComponent</name>
+            <instance>default</instance>
+            <instance>strongbox</instance>
+    <hal format="aidl">
+        <name>android.hardware.security.secretkeeper</name>
+        <interface>
+            <name>ISecretkeeper</name>
+            <instance>default</instance>
+            <instance>nonsecure</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.security.secureclock</name>
+        <interface>
+            <name>ISecureClock</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.security.sharedsecret</name>
+        <interface>
+            <name>ISharedSecret</name>
+            <instance>default</instance>
+            <instance>strongbox</instance>
+    <hal format="aidl">
+        <name>android.hardware.sensors</name>
+        <version>2</version>
+        <interface>
+            <name>ISensors</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.soundtrigger3</name>
+        <version>1-2</version>
+        <interface>
+            <name>ISoundTriggerHw</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.tetheroffload</name>
+        <interface>
+            <name>IOffload</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.thermal</name>
+        <version>2</version>
+        <interface>
+            <name>IThermal</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.threadnetwork</name>
+        <interface>
+            <name>IThreadChip</name>
+    <hal format="aidl">
+        <name>android.hardware.tv.hdmi.cec</name>
+        <interface>
+            <name>IHdmiCec</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.tv.hdmi.connection</name>
+        <interface>
+            <name>IHdmiConnection</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.tv.hdmi.earc</name>
+        <interface>
+            <name>IEArc</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.tv.input</name>
+        <version>1-2</version>
+        <interface>
+            <name>ITvInput</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.tv.tuner</name>
+        <version>1-2</version>
+        <interface>
+            <name>ITuner</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.usb</name>
+        <version>1-3</version>
+        <interface>
+            <name>IUsb</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.usb.gadget</name>
+        <interface>
+            <name>IUsbGadget</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.uwb</name>
+        <interface>
+            <name>IUwb</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.vibrator</name>
+        <version>1-2</version>
+        <interface>
+            <name>IVibrator</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.vibrator</name>
+        <version>1-2</version>
+        <interface>
+            <name>IVibratorManager</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.weaver</name>
+        <version>2</version>
+        <interface>
+            <name>IWeaver</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.wifi</name>
+        <version>1-2</version>
+        <interface>
+            <name>IWifi</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.wifi.hostapd</name>
+        <version>1-2</version>
+        <interface>
+            <name>IHostapd</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.wifi.supplicant</name>
+        <version>2-3</version>
+        <interface>
+            <name>ISupplicant</name>
+            <instance>default</instance>
+    <hal format="native">
+        <name>mapper</name>
+        <version>5.0</version>
+        <interface>
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.1.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+    <kernel version="6.6.0" level="202404">
+
+----- /mnt/c/NothingPort/Extracted/system/system/etc/vintf/compatibility_matrix.202504.xml -----
+<compatibility-matrix version="9.0" type="framework" level="202504">
+    <hal format="aidl">
+        <name>android.hardware.audio.core</name>
+        <version>1-3</version>
+        <interface>
+            <name>IConfig</name>
+            <instance>default</instance>
+        <interface>
+            <name>IModule</name>
+            <instance>a2dp</instance>
+            <instance>bluetooth</instance>
+            <instance>default</instance>
+            <instance>hearing_aid</instance>
+            <instance>msd</instance>
+            <instance>r_submix</instance>
+            <instance>stub</instance>
+            <instance>usb</instance>
+    <hal format="aidl">
+        <name>android.hardware.audio.effect</name>
+        <version>1-3</version>
+        <interface>
+            <name>IFactory</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.authsecret</name>
+        <interface>
+            <name>IAuthSecret</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.audiocontrol</name>
+        <version>2-5</version>
+        <interface>
+            <name>IAudioControl</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.can</name>
+        <interface>
+            <name>ICanController</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.evs</name>
+        <version>1-2</version>
+        <interface>
+            <name>IEvsEnumerator</name>
+    <hal format="aidl">
+        <name>android.hardware.automotive.ivn</name>
+        <interface>
+            <name>IIvnAndroidDevice</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.occupant_awareness</name>
+        <interface>
+            <name>IOccupantAwareness</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.remoteaccess</name>
+        <version>1-2</version>
+        <interface>
+            <name>IRemoteAccess</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.automotive.vehicle</name>
+        <version>1-4</version>
+        <interface>
+            <name>IVehicle</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.biometrics.face</name>
+        <version>3-4</version>
+        <interface>
+            <name>IFace</name>
+            <instance>default</instance>
+            <instance>virtual</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.biometrics.fingerprint</name>
+        <version>3-5</version>
+        <interface>
+            <name>IFingerprint</name>
+            <instance>default</instance>
+            <instance>virtual</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth</name>
+        <interface>
+            <name>IBluetoothHci</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.audio</name>
+        <version>3-5</version>
+        <interface>
+            <name>IBluetoothAudioProviderFactory</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.finder</name>
+        <interface>
+            <name>IBluetoothFinder</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.lmp_event</name>
+        <interface>
+            <name>IBluetoothLmpEvent</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.ranging</name>
+        <version>1-2</version>
+        <interface>
+            <name>IBluetoothChannelSounding</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.bluetooth.socket</name>
+        <interface>
+            <name>IBluetoothSocket</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.boot</name>
+        <interface>
+            <name>IBootControl</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.broadcastradio</name>
+        <version>1-3</version>
+        <interface>
+            <name>IBroadcastRadio</name>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.camera.provider</name>
+        <version>1-3</version>
+        <interface>
+            <name>ICameraProvider</name>
+    <hal format="aidl">
+        <name>android.hardware.cas</name>
+        <interface>
+            <name>IMediaCasService</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.confirmationui</name>
+        <interface>
+            <name>IConfirmationUI</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.contexthub</name>
+        <version>3-4</version>
+        <interface>
+            <name>IContextHub</name>
+            <instance>default</instance>
+    <hal format="aidl" updatable-via-apex="true">
+        <name>android.hardware.drm</name>
+        <interface>
+            <name>IDrmFactory</name>
+    <hal format="aidl">
+        <name>android.hardware.dumpstate</name>
+        <interface>
+            <name>IDumpstateDevice</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.gatekeeper</name>
+        <interface>
+            <name>IGatekeeper</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.gnss</name>
+        <version>2-6</version>
+        <interface>
+            <name>IGnss</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.graphics.allocator</name>
+        <version>1-2</version>
+        <interface>
+            <name>IAllocator</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.graphics.composer3</name>
+        <version>4</version>
+        <interface>
+            <name>IComposer</name>
+            <instance>default</instance>
+    <hal format="aidl">
+        <name>android.hardware.health</name>
+        <version>3-4</version>
+        <interface>
+            <name>IHealth</name>
+            <instance>default</instance>
+    <hal format="aidl">
+     
+
+[SECTION TRUNCATED BY COMPACT REPORT GENERATOR]
+
+
+=================================================================
+SECTION: 07_NATIVE_LIBRARIES.txt
+=================================================================
+==================================================
+NATIVE LIBRARIES AND ELF DEPENDENCIES
+Generated: Tue Dec 22 22:56:07 +10 2026
+==================================================
+
+
+### ROOT: /mnt/c/NothingPort/Extracted/system
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/aaudio-aidl-cpp.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/aaudio-aidl-cpp.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=734d4c9370e042e7eafb021e806e5ba6, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libbinder.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [android.media.audio.common.types-V4-cpp.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [audioclient-types-aidl-cpp.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [framework-permission-aidl-cpp.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [shared-file-region-aidl-cpp.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [aaudio-aidl-cpp.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/aconfig_mediacodec_flags_c_lib.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/aconfig_mediacodec_flags_c_lib.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=27fcd7d33dc7ca2b654b0d76b2b7d747, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libaconfig_storage_read_api_cc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [aconfig_mediacodec_flags_c_lib.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/aconfig_text_flags_c_lib.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/aconfig_text_flags_c_lib.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=562f26dca3d2affa0d31be43efc6ef2b, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libaconfig_storage_read_api_cc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [aconfig_text_flags_c_lib.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/aconfig_view_accessibility_flags_c_lib.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/aconfig_view_accessibility_flags_c_lib.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=8b3c159e04e9c8a3d194313cb983484d, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libaconfig_storage_read_api_cc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [aconfig_view_accessibility_flags_c_lib.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.adpf.sessionmanager_aidl-ndk.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.adpf.sessionmanager_aidl-ndk.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=476b783ec11f124a2e610b9fa708c4e7, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libbinder_ndk.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.adpf.sessionmanager_aidl-ndk.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.companion.virtual.virtualdevice_aidl-cpp.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.companion.virtual.virtualdevice_aidl-cpp.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=9ebf089e35aeedb55c5b160f2c0115ae, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libbinder.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.companion.virtual.virtualdevice_aidl-cpp.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.companion.virtualdevice.flags-aconfig-cc.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.companion.virtualdevice.flags-aconfig-cc.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=fdeac54f8172e55d269c82bfe7b92b35, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libaconfig_storage_read_api_cc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.companion.virtualdevice.flags-aconfig-cc.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.database.sqlite-aconfig-cc.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.database.sqlite-aconfig-cc.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=ccca235e2009a8cf9a093f14c18db87c, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libaconfig_storage_read_api_cc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.database.sqlite-aconfig-cc.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.frameworks.schedulerservice@1.0.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.frameworks.schedulerservice@1.0.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=5bc2ef7f0d4de7985c83e9e20a251b98, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.frameworks.schedulerservice@1.0.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.frameworks.sensorservice-V1-ndk.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.frameworks.sensorservice-V1-ndk.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=9088ef46b3918e8120f8fe7a8e2547d8, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libbinder_ndk.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [android.hardware.sensors-V3-ndk.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [android.hardware.common-V2-ndk.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.frameworks.sensorservice-V1-ndk.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.frameworks.sensorservice@1.0.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.frameworks.sensorservice@1.0.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=7b232a17d692f752e6d89592ccf73f18, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [android.hardware.sensors@1.0.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.frameworks.sensorservice@1.0.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.frameworks.stats-V2-ndk.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.frameworks.stats-V2-ndk.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=374a67bf8d0ebbcc6d2b3078d8a5b0a9, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libbinder_ndk.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.frameworks.stats-V2-ndk.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.frameworks.stats@1.0.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.frameworks.stats@1.0.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=57671a5bce38c7edd813c0a99868a289, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.frameworks.stats@1.0.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.hardware.atrace@1.0.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.hardware.atrace@1.0.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=a18138428905f850d0ac25121f89dd1b, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.hardware.atrace@1.0.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.hardware.audio.common-util.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.hardware.audio.common-util.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=f001e286cedb158662e6ea96568a5038, stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x000000000000000e (SONAME)             Library soname: [android.hardware.audio.common-util.so]
+
+--- /mnt/c/NothingPort/Extracted/system/system/lib64/android.hardware.audio.common-V2-ndk.so ---
+/mnt/c/NothingPort/Extracted/system/system/lib64/android.hardware.audio.common-V2-ndk.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=c8
+
+[SECTION TRUNCATED BY COMPACT REPORT GENERATOR]
+
+
+=================================================================
+SECTION: 08_INIT_SERVICES.txt
+=================================================================
+==================================================
+INIT RC AND SERVICE DEFINITIONS
+Generated: Tue Dec 22 22:57:25 +10 2026
+==================================================
+
+
+### ROOT: /mnt/c/NothingPort/Extracted/system
+
+--- /mnt/c/NothingPort/Extracted/system/init.environ.rc ---
+2:on early-init
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/aconfigd.rc ---
+1:service system_aconfigd_mainline_init /system/bin/aconfigd-system mainline-init
+2:    class core
+3:    user system
+4:    group system
+5:    oneshot
+6:    disabled # does not start with the core class
+9:service system_aconfigd_platform_init /system/bin/aconfigd-system platform-init
+10:    class core
+11:    user system
+12:    group system
+13:    oneshot
+14:    disabled # does not start with the core class
+17:service system_aconfigd_socket_service /system/bin/aconfigd-system start-socket
+18:    class core
+19:    user system
+20:    group system
+21:    oneshot
+22:    disabled # does not start with the core class
+24:    socket aconfigd_system stream 666 system system
+26:on post-fs
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/android.system.suspend-service.rc ---
+1:service system_suspend /system/bin/hw/android.system.suspend-service
+2:    class early_hal
+3:    user system
+4:    group system wakelock
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/apexd.rc ---
+1:service apexd /system/bin/apexd
+2:    interface aidl apexservice
+3:    class core
+4:    user root
+5:    group system
+6:    oneshot
+7:    disabled # does not start with the core class
+13:service apexd-bootstrap /system/bin/apexd --bootstrap
+14:    user root
+15:    group system
+16:    oneshot
+17:    disabled
+23:service apexd-snapshotde /system/bin/apexd --snapshotde
+24:    user root
+25:    group system
+26:    oneshot
+27:    disabled
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/atrace.rc ---
+3:on late-init
+10:    write /proc/sys/kernel/sched_schedstats 1
+311:on late-init && property:ro.boot.fastboot.boottrace=
+312:    write /sys/kernel/debug/tracing/tracing_on 0
+313:    write /sys/kernel/tracing/tracing_on 0
+316:on late-init && property:ro.boot.hypervisor.vm.supported=1
+329:    write /sys/kernel/debug/tracing/hyp/tracing_on 0
+330:    write /sys/kernel/tracing/hyp/tracing_on 0
+439:on late-fs
+445:on property:persist.debug.atrace.boottrace=1
+446:    start boottrace
+449:service boottrace /system/bin/atrace --async_start -f /data/misc/boottrace/categories
+450:    user root
+451:    disabled
+452:    oneshot
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/audioserver.rc ---
+1:service audioserver /system/bin/audioserver
+2:    class core
+3:    user audioserver
+5:    group audio camera drmrpc media mediadrm net_bt net_bt_admin net_bw_acct wakelock
+17:on property:vts.native_server.on=1
+18:    stop audioserver
+19:on property:vts.native_server.on=0
+20:    start audioserver
+22:on property:init.svc.audioserver=stopped
+23:    stop vendor.audio-hal
+24:    stop vendor.audio-hal-aidl
+25:    stop vendor.audio-effect-hal-aidl
+26:    stop vendor.audio-hal-4-0-msd
+27:    stop audio_proxy_service
+31:    start vendor.audio-hal
+32:    start vendor.audio-hal-aidl
+33:    start vendor.audio-effect-hal-aidl
+34:    start vendor.audio-hal-4-0-msd
+35:    start audio_proxy_service
+37:on property:init.svc.audioserver=running && property:vts.native_server.on=1
+41:    stop audioserver
+43:on property:init.svc.audioserver=running
+44:    start vendor.audio-hal
+45:    start vendor.audio-hal-aidl
+46:    start vendor.audio-effect-hal-aidl
+47:    start vendor.audio-hal-4-0-msd
+48:    start audio_proxy_service
+50:on property:sys.audio.restart.hal=1
+53:    stop vendor.audio-hal
+54:    stop vendor.audio-hal-aidl
+55:    stop vendor.audio-effect-hal-aidl
+56:    stop vendor.audio-hal-4-0-msd
+57:    stop audio_proxy_service
+58:    start vendor.audio-hal
+59:    start vendor.audio-hal-aidl
+60:    start vendor.audio-effect-hal-aidl
+61:    start vendor.audio-hal-4-0-msd
+62:    start audio_proxy_service
+64:    setprop sys.audio.restart.hal 0
+66:on init
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/blank_screen.rc ---
+1:service blank_screen /system/bin/blank_screen
+2:    user system
+3:    oneshot
+4:    group system
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/bootanim.rc ---
+1:service bootanim /system/bin/bootanimation
+2:    class core animation
+3:    user graphics
+4:    group graphics audio
+5:    disabled
+6:    oneshot
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/bootstat.rc ---
+6:on post-fs && property:ro.boot.bootreason=*
+7:    setprop sys.boot.reason ${ro.boot.bootreason}
+9:on post-fs-data
+57:on property:ro.persistent_properties.ready=true
+58:  setprop sys.bootstat.first_boot_completed 0
+61:on property:ro.persistent_properties.ready=true
+67:on property:sys.boot_completed=1 && property:sys.bootstat.first_boot_completed=0
+73:    setprop sys.bootstat.first_boot_completed 1
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/cameraserver.rc ---
+1:service cameraserver /system/bin/cameraserver
+2:    class main
+3:    user cameraserver
+4:    group audio camera input drmrpc
+10:    interface aidl android.frameworks.cameraservice.service.ICameraService/default
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/cppreopts.rc ---
+15:service cppreopts /system/bin/cppreopts.sh /postinstall
+16:    oneshot
+17:    disabled
+18:    user root
+26:on property:sys.cppreopt=requested && property:ro.postinstall.fstab.prefix=/system
+30:    exec - system system -- /system/bin/preloads_copy.sh /postinstall
+32:    setprop sys.cppreopt finished
+34:on property:sys.cppreopt=requested && property:ro.postinstall.fstab.prefix=/product
+38:    exec - system system -- /system/bin/preloads_copy.sh /postinstall
+40:    setprop sys.cppreopt finished
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/dmesgd.rc ---
+4:on property:sys.boot_completed=1
+5:    setprop dmesgd.start 1
+7:on property:ro.product.cpu.abilist64=* && property:bootreceiver.enable=1
+12:on property:ro.product.cpu.abilist64=* && property:bootreceiver.enable=1 && property:dmesgd.start=1
+13:    start dmesgd
+14:    setprop dmesgd.start 0
+16:service dmesgd /system/bin/dmesgd
+17:    user dmesgd
+18:    group system
+19:    class main
+20:    disabled
+21:    oneshot
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/drmserver.rc ---
+1:service drm /system/bin/drmserver
+2:    disabled
+3:    class main
+4:    user drm
+5:    group drm system inet drmrpc readproc
+8:on property:drm.service.enabled=true
+9:    start drm
+11:on property:drm.service.enabled=1
+12:    start drm
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/dumpstate.rc ---
+1:on boot
+6:service dumpstate /system/bin/dumpstate -s
+7:    class main
+8:    socket dumpstate stream 0660 shell log
+9:    disabled
+10:    oneshot
+11:    user root
+15:service dumpstatez /system/bin/dumpstate -S
+16:    socket dumpstate stream 0660 shell log
+17:    class main
+18:    disabled
+19:    oneshot
+20:    user root
+23:service bugreportd /system/bin/dumpstate -w
+24:    class main
+25:    disabled
+26:    oneshot
+27:    user root
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/flags_health_check.rc ---
+1:on load_persist_props_action
+5:    exec - system system -- /system/bin/flags_health_check BOOT_FAILURE
+7:on property:sys.boot_completed=1
+8:    setprop persist.device_config.attempted_boot_count 0
+10:on property:sys.init.updatable_crashing=1
+11:    exec - system system -- /system/bin/flags_health_check UPDATABLE_CRASHING
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/gatekeeperd.rc ---
+1:service gatekeeperd /system/bin/gatekeeperd /data/misc/gatekeeper
+2:    class late_start
+3:    user system
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/gppservice.rc ---
+7:service vendor.gppservice /system/bin/gppservice
+8:    class main
+9:    user system
+10:    group system
+12:    disabled
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/gpuservice.rc ---
+1:service gpu /system/bin/gpuservice
+2:    class core
+3:    user gpu_service
+4:    group graphics readtracefs
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/gsid.rc ---
+1:service gsid /system/bin/gsid
+2:    interface aidl gsiservice
+3:    oneshot
+4:    disabled
+5:    user root
+6:    group root system media_rw
+8:on post-fs
+17:on post-fs-data
+18:    write /data/gsi_persistent_data 0
+25:on boot
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/heapprofd.rc ---
+14:service heapprofd /system/bin/heapprofd
+15:    class late_start
+16:    disabled
+17:    socket heapprofd stream 0666 root root
+18:    user nobody
+19:    group nobody readproc
+30:service heapprofd_secondary /system/bin/heapprofd
+31:    disabled
+32:    oneshot
+33:    socket heapprofd stream 0666 root root
+34:    user nobody
+35:    group nobody readproc
+43:on property:persist.heapprofd.enable=1
+44:    start heapprofd
+46:on property:traced.lazy.heapprofd=1
+47:    start heapprofd
+49:on property:persist.heapprofd.enable="" && property:traced.lazy.heapprofd=""
+50:    stop heapprofd
+52:on property:persist.heapprofd.enable=0
+53:    setprop persist.heapprofd.enable ""
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/hw/init.boringssl.zygote64.rc ---
+1:on init && property:ro.product.cpu.abilist64=*
+3:on property:apexd.status=ready && property:ro.product.cpu.abilist64=*
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/hw/init.boringssl.zygote64_32.rc ---
+1:on init && property:ro.product.cpu.abilist32=*
+3:on init && property:ro.product.cpu.abilist64=*
+5:on property:apexd.status=ready && property:ro.product.cpu.abilist32=*
+7:on property:apexd.status=ready && property:ro.product.cpu.abilist64=*
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/hw/init.nothing.rc ---
+2:on property:sys.logkit.arbok.nt_uefi.copy=1
+12:    setprop sys.logkit.arbok.nt_uefi.copy 0
+15:on property:sys.logkit.asteroids.nt_uefi.copy=1
+25:    setprop sys.logkit.asteroids.nt_uefi.copy 0
+
+--- /mnt/c/NothingPort/Extracted/system/system/etc/init/hw/init.rc ---
+15:on early-init
+17:    write /proc/sys/kernel/sysrq 0
+22:    write /proc/sys/kernel/modprobe \n
+36:    write /dev/memcg/apps/memory.swappiness 100
+40:    write /dev/memcg/system/memory.swappiness 100
+61:    write /sys/module/dm_bufio/parameters/max_age_seconds 86400
+65:    write /sys/module/dm_verity/parameters/prefetch_cluster 0
+69:    write /linkerconfig/bootstrap/ld.config.txt \#
+70:    write /linkerconfig/default/ld.config.txt \#
+77:    start ueventd
+107:on init
+183:    write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 1
+184:    write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1
+208:    write /dev/blkio/blkio.weight 1000
+209:    write /dev/blkio/background/blkio.weight 200
+210:    write /dev/blkio/background/blkio.bfq.weight 10
+211:    write /dev/blkio/blkio.group_idle 0
+212:    write /dev/blkio/background/blkio.group_idle 0
+213:    write /dev/blkio/background/blkio.prio.class restrict-to-be
+276:    write /proc/sys/kernel/panic_on_oops 1
+277:    write /proc/sys/kernel/hung_task_timeout_secs 0
+278:    write /proc/cpu/alignment 4
+284:    write /proc/sys/kernel/sched_tunable_scaling 0
+285:    write /proc/sys/kernel/sched_latency_ns 10000000
+286:    write /proc/sys/kernel/sched_wakeup_granularity_ns 2000000
+287:    write /proc/sys/kernel/sched_child_runs_first 0
+289:    write /proc/sys/kernel/randomize_va_space 2
+290:    write /proc/sys/vm/mmap_min_addr 32768
+291:    write /proc/sys/net/ipv4/ping_group_range "0 2147483647"
+292:    write /proc/sys/net/unix/max_dgram_qlen 2400
+297:    write /proc/sys/net/core/rmem_max  262144
+298:    write /proc/sys/net/core/wmem_max  262144
+301:    write /proc/sys/net/ipv4/fwmark_reflect 1
+302:    write /proc/sys/net/ipv6/fwmark_reflect 1
+305:    write /proc/sys/net/ipv4/tcp_fwmark_accept 1
+308:    write /proc/sys/net/ipv4/conf/all/accept_redirects 0
+309:    write /proc/sys/net/ipv6/conf/all/accept_redirects 0
+420:    write /proc/sys/abi/swp 1
+430:    write /sys/class/leds/vibrator/trigger "transient"
+433:    write /dev/cpu_variant:${ro.bionic.arch} ${r
+
+[SECTION TRUNCATED BY COMPACT REPORT GENERATOR]
+
+
+=================================================================
+SECTION: 09_SELINUX.txt
+=================================================================
+==================================================
+SELINUX POLICIES AND FILE CONTEXTS
+Generated: Tue Dec 22 22:57:29 +10 2026
+==================================================
+
+
+### ROOT: /mnt/c/NothingPort/Extracted/system
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/202404.cil | 167299 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/202404.compat.cil | 160 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/202504.cil | 229237 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/29.0.cil | 112994 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/29.0.compat.cil | 2470 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/30.0.cil | 126242 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/30.0.compat.cil | 2526 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/31.0.cil | 142085 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/31.0.compat.cil | 156 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/32.0.cil | 142193 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/32.0.compat.cil | 156 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/33.0.cil | 150078 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/33.0.compat.cil | 1000 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/34.0.cil | 156327 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/mapping/34.0.compat.cil | 905 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_file_contexts | 48488 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_hwservice_contexts | 8865 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_mac_permissions.xml | 15892 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_property_contexts | 120687 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_seapp_contexts | 4242 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_sepolicy.cil | 2339533 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_sepolicy_and_mapping.sha256 | 65 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_sepolicy_genfs_202504.cil | 142 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_sepolicy_genfs_202604.cil | 142 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_service_contexts | 42334 bytes
+/mnt/c/NothingPort/Extracted/system/system/etc/selinux/plat_tee_service_contexts | 1469 bytes
+
+### ROOT: /mnt/c/NothingPort/Extracted/system_ext
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/202404.cil | 8403 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/202404.compat.cil | 0 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/202504.cil | 10873 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/29.0.cil | 9394 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/29.0.compat.cil | 28 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/30.0.cil | 13141 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/30.0.compat.cil | 28 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/31.0.cil | 14172 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/31.0.compat.cil | 28 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/32.0.cil | 12741 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/32.0.compat.cil | 28 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/33.0.cil | 11163 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/33.0.compat.cil | 28 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/34.0.cil | 9865 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/mapping/34.0.compat.cil | 28 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/system_ext_file_contexts | 16714 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/system_ext_hwservice_contexts | 433 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/system_ext_mac_permissions.xml | 101 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/system_ext_property_contexts | 10095 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/system_ext_seapp_contexts | 3227 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/system_ext_sepolicy.cil | 304571 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256 | 65 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/system_ext_sepolicy_oem.cil | 2439771 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/system_ext_service_contexts | 4258 bytes
+/mnt/c/NothingPort/Extracted/system_ext/etc/selinux/system_ext_tee_service_contexts | 930 bytes
+
+### ROOT: /mnt/c/NothingPort/Extracted/product
+/mnt/c/NothingPort/Extracted/product/etc/selinux/mapping/202404.cil | 542 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/mapping/202504.cil | 542 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/mapping/29.0.cil | 887 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/mapping/30.0.cil | 1448 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/mapping/31.0.cil | 1448 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/mapping/32.0.cil | 1257 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/mapping/33.0.cil | 1189 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/mapping/34.0.cil | 662 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/product_file_contexts | 635 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/product_hwservice_contexts | 0 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/product_mac_permissions.xml | 101 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/product_property_contexts | 2842 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/product_seapp_contexts | 702 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/product_sepolicy.cil | 54194 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/product_sepolicy_and_mapping.sha256 | 65 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/product_service_contexts | 0 bytes
+/mnt/c/NothingPort/Extracted/product/etc/selinux/product_tee_service_contexts | 927 bytes
+
+### ROOT: /mnt/c/NothingPort/Extracted/vendor
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/plat_pub_versioned.cil | 979337 bytes
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/plat_sepolicy_vers.txt | 5 bytes
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/vendor_file_contexts | 122417 bytes
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/vendor_hwservice_contexts | 9745 bytes
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/vendor_mac_permissions.xml | 1935 bytes
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/vendor_property_contexts | 29304 bytes
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/vendor_seapp_contexts | 1910 bytes
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/vendor_sepolicy.cil | 1141963 bytes
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/vendor_service_contexts | 11306 bytes
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/vndservice_contexts | 4826 bytes
+
+### ROOT: /mnt/c/NothingPort/Extracted/odm
+/mnt/c/NothingPort/Extracted/odm/etc/selinux/precompiled_sepolicy | 1764269 bytes
+/mnt/c/NothingPort/Extracted/odm/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256 | 65 bytes
+/mnt/c/NothingPort/Extracted/odm/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256 | 65 bytes
+/mnt/c/NothingPort/Extracted/odm/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256 | 65 bytes
+
+SELinux-related configuration excerpts:
+/mnt/c/NothingPort/Extracted/vendor/etc/selinux/plat_pub_versioned.cil:15:(typeattributeset file_type (adbd_exec_34_0 aidl_lazy_test_server_exec_34_0 apexd_exec_34_0 appdomain_tmpfs_34_0 app_zygote_tmpfs_34_0 audioserver_tmpfs_34_0 bootanim_exec_34_0 bootstat_exec_34_0 bufferhubd_exec_34_0 cameraserver_exec_34_0 cameraserver_tmpfs_34_0 charger_exec_34_0 crash_dump_exec_34_0 credstore_exec_34_0 dhcp_exec_34_0 dnsmasq_exec_34_0 drmserver_exec_34_0 drmserver_socket_34_0 dumpstate_exec_34_0 e2fs_exec_34_0 extra_free_kbytes_exec_34_0 unlabeled_34_0 system_file_34_0 system_asan_options_file_34_0 system_event_log_tags_file_34_0 system_lib_file_34_0 system_bootstrap_lib_file_34_0 system_group_file_34_0 system_linker_exec_34_0 system_linker_config_file_34_0 system_passwd_file_34_0 system_seccomp_policy_file_34_0 system_security_cacerts_file_34_0 tcpdump_exec_34_0 system_zoneinfo_file_34_0 cgroup_desc_file_34_0 cgroup_desc_api_file_34_0 vendor_cgroup_desc_file_34_0 task_profiles_file_34_0 task_profiles_api_file_34_0 vendor_task_profiles_file_34_0 art_apex_dir_34_0 linkerconfig_file_34_0 incremental_control_file_34_0 vendor_hal_file_34_0 vendor_file_34_0 vendor_app_file_34_0 vendor_configs_file_34_0 same_process_hal_file_34_0 vndk_sp_file_34_0 vendor_framework_file_34_0 vendor_overlay_file_34_0 vendor_public_lib_file_34_0 vendor_public_framework_file_34_0 vendor_keylayout_file_34_0 vendor_keychars_file_34_0 vendor_idc_file_34_0 vendor_uuid_mapping_config_file_34_0 vendor_vm_file_34_0 vendor_vm_data_file_34_0 metadata_file_34_0 vold_metadata_file_34_0 gsi_metadata_file_34_0 gsi_public_metadata_file_34_0 password_slot_metadata_file_34_0 apex_metadata_file_34_0 ota_metadata_file_34_0 metadata_bootstat_file_34_0 userspace_reboot_metadata_file_34_0 staged_install_file_34_0 watchdog_metadata_file_34_0 dev_cpu_variant_34_0 runtime_event_log_tags_file_34_0 logcat_exec_34_0 cgroup_rc_file_34_0 coredump_file_34_0 system_data_root_file_34_0 system_data_file_34_0 system_userdir_file_34_0 packages_list_file_34_0 game_mode_intervention_list_file_34_0 vendor_data_file_34_0 vendor_userdir_file_34_0 unencrypted_data_file_34_0 install_data_file_34_0 drm_data_file_34_0 adb_data_file_34_0 anr_data_file_34_0 tombstone_data_file_34_0 tombstone_wifi_data_file_34_0 apex
+
+[SECTION TRUNCATED BY COMPACT REPORT GENERATOR]
+
+
+=================================================================
+SECTION: 10_PROPERTIES.txt
+=================================================================
+==================================================
+BUILD PROPERTIES
+Generated: Tue Dec 22 22:57:31 +10 2026
+==================================================
+
+
+### ROOT: /mnt/c/NothingPort/Extracted/system
+
+--- /mnt/c/NothingPort/Extracted/system/system/build.prop ---
+ro.product.system.brand=qti
+ro.product.system.device=qssi_64
+ro.product.system.manufacturer=QUALCOMM
+ro.product.system.model=qssi system image for arm64
+ro.product.system.name=qssi_64
+ro.system.product.cpu.abilist=arm64-v8a
+ro.system.product.cpu.abilist32=
+ro.system.product.cpu.abilist64=arm64-v8a
+ro.system.build.date=Tue Nov 18 15:51:00 CST 2025
+ro.system.build.date.utc=1763452260
+ro.system.build.fingerprint=qti/qssi_64/qssi_64:16/BQ2A.250721.001-BP2A.250605.031.A3/2511181551:user/release-keys
+ro.system.build.id=BQ2A.250721.001-BP2A.250605.031.A3
+ro.system.build.tags=release-keys
+ro.system.build.type=user
+ro.system.build.version.incremental=2511181551
+ro.system.build.version.release=16
+ro.system.build.version.release_or_codename=16
+ro.system.build.version.sdk=36
+ro.system.build.version.sdk_full=36.0
+ro.system.build.timestamp=251118-1551
+ro.build.id=BQ2A.250721.001-BP2A.250605.031.A3
+ro.build.version.incremental=2511181551
+ro.build.version.sdk=36
+ro.build.version.sdk_full=36.0
+ro.build.version.preview_sdk=0
+ro.build.version.preview_sdk_fingerprint=REL
+ro.build.version.codename=REL
+ro.build.version.all_codenames=REL
+ro.build.version.known_codenames=Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake,VanillaIceCream,Baklava
+ro.build.version.release=16
+ro.build.version.release_or_codename=16
+ro.build.version.release_or_preview_display=16
+ro.build.version.security_patch=2025-11-01
+ro.build.version.base_os=
+ro.build.version.min_supported_target_sdk=28
+ro.build.date=Tue Nov 18 15:51:00 CST 2025
+ro.build.date.utc=1763452260
+ro.build.type=user
+ro.build.user=nothing
+ro.build.host=NTSV-J80017LA
+ro.build.nothing.version=Nothing OS (4)
+ro.nothing.version.id=4.0
+ro.build.display.id=B4.0-251118-1551
+ro.build.tags=release-keys
+ro.build.flavor=qssi_64-user
+ro.product.cpu.abi=arm64-v8a
+ro.product.locale=en-GB
+ro.wifi.channels=
+ro.build.product=qssi_64
+ro.build.description=qssi_64-user 16 BQ2A.250721.001-BP2A.250605.031.A3 2511181551 release-keys
+persist.rild.nitz_plmn=
+persist.rild.nitz_long_ons_0=
+persist.rild.nitz_long_ons_1=
+persist.rild.nitz_long_ons_2=
+persist.rild.nitz_long_ons_3=
+persist.rild.nitz_short_ons_0=
+persist.rild.nitz_short_ons_1=
+persist.rild.nitz_short_ons_2=
+persist.rild.nitz_short_ons_3=
+ro.telephony.default_network=26,26
+persist.vendor.cne.feature=1
+vendor.mm.enable.qcom_parser=16777215
+persist.mm.enable.prefetch=true
+ro.vendor.use_data_netmgrd=true
+persist.vendor.data.mode=concurrent
+persist.timed.enable=true
+ro.opengles.version=196610
+persist.fuse_sdcard=true
+ro.bluetooth.library_name=libbluetooth_qti.so
+persist.vendor.btstack.aac_frm_ctl.enabled=true
+persist.rmnet.data.enable=true
+persist.data.wda.enable=true
+persist.data.df.dl_mode=5
+persist.data.df.ul_mode=5
+persist.data.df.agg.dl_pkt=10
+persist.data.df.agg.dl_size=4096
+persist.data.df.mux_count=8
+persist.data.df.iwlan_mux=9
+persist.data.df.dev_name=rmnet_usb0
+persist.debug.wfd.enable=1
+persist.sys.wfd.virtual=0
+ro.nfc.port=I2C
+sys.qca1530=detect
+persist.debug.coresight.config=stm-events
+ro.hwui.texture_cache_size=72
+ro.hwui.layer_cache_size=48
+ro.hwui.r_buffer_cache_size=8
+ro.hwui.path_cache_size=32
+ro.hwui.gradient_cache_size=1
+ro.hwui.drop_shadow_cache_size=6
+ro.hwui.texture_cache_flushrate=0.4
+ro.hwui.text_small_cache_width=1024
+ro.hwui.text_small_cache_height=1024
+ro.hwui.text_large_cache_width=2048
+ro.hwui.text_large_cache_height=1024
+persist.sys.force_sw_gles=1
+persist.vendor.radio.atfwd.start=true
+ro.kernel.qemu.gles=0
+vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.nothing.camera,com.nothing.ois.cal,com.tools.cit,com.tools.runin
+persist.vendor.camera.privapp.list=org.codeaurora.snapcam,com.nothing.camera
+persist.vendor.overlay.izat.optin=rro
+persist.backup.ntpServer="0.pool.ntp.org"
+ro.product.property_source_order=odm,vendor,product,system_ext,system
+ro.media.recorder-max-base-layer-fps=60
+ro.charger.enable_suspend=1
+ro.launcher.blur.appLaunch=0
+ro.vendor.qti.va_aosp.support=1
+ro.camera.notify_nfc=1
+ro.build.nothing.feature.base=0x800001004458438124a040106b4247b97ffL
+ro.build.nothing.feature.diff.device.Asteroids=0x5a38fc01acc038d140ad44002d0842080L
+ro.build.nothing.feature.diff.device.Galaga=0x50704c890ec02cd3a13f4d02250c42080L
+ro.build.nothing.feature.diff.device.Metroid=0x201aba7621a5c028d100ad44003d1842080L
+ro.build.nothing.feature.diff.device.Pacman=0x240304400040128d3493f4d00250c42080L
+ro.build.nothing.feature.diff.device.PacmanPro=0x40304400040128db493f4d00250c42080L
+ro.build.nothing.feature.diff.device.Pong=0x3044002001aa4144ac04803d1842000L
+ro.build.nothing.feature.diff.device.Spacewar=0x2040000401aa4142ac041a032c34800L
+ro.build.nothing.feature.diff.device.Tetris=0x4030440818012cf3b13f4d02250c401c0L
+ro.build.nothing.feature.diff.plus.Asteroids=0x4000000000000000000000L
+ro.build.nothing.feature.diff.product.Asteroids=0x0
+ro.build.nothing.feature.diff.product.AsteroidsEEA=0x8000000000000000000000L
+ro.build.nothing.feature.diff.product.AsteroidsIND=0x10000000000000000000000L
+ro.build.nothing.feature.diff.product.AsteroidsJPN=0x120000000000000000000000L
+ro.build.nothing.feature.diff.product.AsteroidsPro=0x100000000000000000000000L
+ro.build.nothing.feature.diff.product.AsteroidsProEEA=0x108000000000000000000000L
+ro.build.nothing.feature.diff.product.AsteroidsProIND=0x10000000000000000000000L
+ro.build.nothing.feature.diff.product.AsteroidsProTUR=0x20100000000000000000000000L
+ro.build.nothing.feature.diff.product.AsteroidsTUR=0x20000000000000000000000000L
+ro.build.nothing.feature.diff.product.GalagaEEA=0x8000000000000000000000L
+ro.build.nothing.feature.diff.product.GalagaIND=0x10000000000000000000000L
+ro.build.nothing.feature.diff.product.GalagaJPN=0x120000000000000000000000L
+ro.build.nothing.feature.diff.product.MetroidEEA=0x8000000000000000000000L
+ro.build.nothing.feature.diff.product.MetroidIND=0x10000000000000000000000L
+ro.build.nothing.feature.diff.product.MetroidJPN=0x20000000000000000000000L
+ro.build.nothing.feature.diff.product.MetroidTUR=0x20000000000000000000000000L
+ro.build.nothing.feature.diff.product.PacmanEEA=0x8000000000000000000000L
+ro.build.nothing.feature.diff.product.PacmanIND=0x10000000000000000000000L
+ro.build.nothing.feature.diff.product.PacmanJPN=0x20000000000000000000000L
+ro.build.nothing.feature.diff.product.PacmanProEEA=0x8000000000000000000000L
+ro.build.nothing.feature.diff.product.PacmanProIND=0x10000000000000000000000L
+ro.build.nothing.feature.diff.product.Pong=0x0
+ro.build.nothing.feature.diff.product.PongEEA=0x8000000000000000000000L
+ro.build.nothing.feature.diff.product.PongIND=0x10000000000000000000000L
+ro.build.nothing.feature.diff.product.Spacewar=0x0
+ro.build.nothing.feature.diff.product.SpacewarEEA=0x8000000000000000000000L
+ro.build.nothing.feature.diff.product.TetrisEEA=0x8000000000000000000000L
+ro.build.nothing.feature.diff.product.TetrisIND=0x10000000000000000000000L
+ro.build.nothing.feature.diff.product.TetrisTUR=0x20000000000000000000000000L
+ro.treble.enabled=true
+ro.llndk.api_level=202504
+ro.actionable_compatible_property.enabled=true
+ro.postinstall.fstab.prefix=/system
+ro.secure=1
+ro.adb.secure=1
+ro.allow.mock.location=0
+ro.debuggable=0
+ro.force.debuggable=0
+persist.traced.enable=1
+ro.surface_flinger.game_default_frame_rate_override=60
+ro.dalvik.vm.native.bridge=0
+ro.cp_system_other_odex=1
+ro.apex.updatable=true
+persist.device_config.runtime_native_boot.iorap_perfetto_enable=true
+persist.nfc_vendor_extn.lib_file_name=libnfc_vendor_extn_st.so
+ro.build.version.type=mp
+ro.build.imagevestion=
+persist.service.build.mp.enable=1
+persist.service.crashlog.enable=1
+persist.service.apklogfs.enable=1
+persist.service.eventlogfs.enable=1
+persist.service.radiologfs.enable=1
+persist.service.event.detect=1
+persist.service.custom.event=1
+ro.logkit.enabled=1
+ro.build.backported_fixes.alias_bitset.long_list=18
+
+--- /mnt/c/NothingPort/Extracted/system/system/system_dlkm/etc/build.prop ---
+ro.product.system_dlkm.brand=qti
+ro.product.system_dlkm.device=qssi_64
+ro.product.system_dlkm.manufacturer=QUALCOMM
+ro.product.system_dlkm.model=qssi system image for arm64
+ro.product.system_dlkm.name=qssi_64
+ro.system_dlkm.build.date=Tue Nov 18 15:51:00 CST 2025
+ro.system_dlkm.build.date.utc=1763452260
+ro.system_dlkm.build.fingerprint=qti/qssi_64/qssi_64:16/BQ2A.250721.001-BP2A.250605.031.A3/2511181551:user/release-keys
+ro.system_dlkm.build.id=BQ2A.250721.001-BP2A.250605.031.A3
+ro.system_dlkm.build.tags=release-keys
+ro.system_dlkm.build.type=user
+ro.system_dlkm.build.version.incremental=2511181551
+ro.system_dlkm.build.version.release=16
+ro.system_dlkm.build.version.release_or_codename=16
+ro.system_dlkm.build.version.sdk=36
+ro.system_dlkm.build.version.sdk_full=36.0
+ro.system_dlkm.build.timestamp=251118-1551
+
+### ROOT: /mnt/c/NothingPort/Extracted/system_ext
+
+--- /mnt/c/NothingPort/Extracted/system_ext/etc/build.prop ---
+ro.product.system_ext.brand=qti
+ro.product.system_ext.device=qssi_64
+ro.product.system_ext.manufacturer=QUALCOMM
+ro.product.system_ext.model=qssi system image for arm64
+ro.product.system_ext.name=qssi_64
+ro.system_ext.build.date=Tue Nov 18 15:51:00 CST 2025
+ro.system_ext.build.date.utc=1763452260
+ro.system_ext.build.fingerprint=qti/qssi_64/qssi_64:16/BQ2A.250721.001-BP2A.250605.031.A3/2511181551:user/release-keys
+ro.system_ext.build.id=BQ2A.250721.001-BP2A.250605.031.A3
+ro.system_ext.build.tags=release-keys
+ro.system_ext.build.type=user
+ro.system_ext.build.version.incremental=2511181551
+ro.system_ext.build.version.release=16
+ro.system_ext.build.version.release_or_codename=16
+ro.system_ext.build.version.sdk=36
+ro.system_ext.build.version.sdk_full=36.0
+ro.system_ext.build.timestamp=251118-1551
+ro.config.isolated_compilation_enabled=true
+ro.audio.ihaladaptervendorextension_enabled=true
+ro.bluetooth.leaudio_offload.supported=true
+persist.bluetooth.leaudio_offload.disabled=false
+persist.bluetooth.leaudio.bypass_allow_list=false
+persist.bluetooth.leaudio.notify.idle.during.call=true
+persist.vendor.bluetooth.haltest=true
+persist.vendor.dpm.feature=11
+ro.telephony.sim_slots.count=2
+
+### ROOT: /mnt/c/NothingPort/Extracted/product
+
+--- /mnt/c/NothingPort/Extracted/product/etc/build.prop ---
+ro.product.product.brand=qti
+ro.product.product.device=qssi_64
+ro.product.product.manufacturer=QUALCOMM
+ro.product.product.model=qssi system image for arm64
+ro.product.product.name=qssi_64
+ro.product.build.date=Tue Nov 18 15:51:00 CST 2025
+ro.product.build.date.utc=1763452260
+ro.product.build.fingerprint=qti/qssi_64/qssi_64:16/BQ2A.250721.001-BP2A.250605.031.A3/2511181551:user/release-keys
+ro.product.build.id=BQ2A.250721.001-BP2A.250605.031.A3
+ro.product.build.tags=release-keys
+ro.product.build.type=user
+ro.product.build.version.incremental=2511181551
+ro.product.build.version.release=16
+ro.product.build.version.release_or_codename=16
+ro.product.build.version.sdk=36
+ro.product.build.version.sdk_full=36.0
+ro.product.build.timestamp=251118-1551
+ro.product.build.16k_page.enabled=false
+ro.product.page_size=4096
+ro.build.characteristics=nosdcard
+ro.product.ab_ota_partitions=product,pvmfw,system,system_ext,vbmeta_system
+ro.product.cpu.pagesize.max=16384
+ro.product.build.no_bionic_page_size_macro=true
+ro.dalvik.vm.enable_uffd_gc=true
+ro.appsearch.feature.enable_isolated_storage=
+persist.wm.extensions.enabled=true
+ro.af.client_heap_size_kbyte=7168
+ro.com.android.prov_mobiledata=true
+ro.com.google.lens.oem_image_package=com.nothing.gallery
+ro.setupwizard.rotation_locked=true
+ro.opa.eligible_device=true
+ro.com.google.gmsversion=16_202508
+ro.com.google.clientidbase=android-nothing
+ro.com.google.ime.config_file=/odm/etc/gboard.rc
+ro.apex.updatable=true
+persist.sys.apklogfs.size=5
+persist.sys.apklogfs.rotate_kbytes=20000
+persist.sys.kmsglogfs.size=2
+persist.sys.kmsglogfs.rotate_kbytes=6000
+persist.sys.eventlogfs.size=2
+persist.sys.eventlogfs.rotate_kbytes=2000
+persist.sys.radiologfs.size=2
+persist.sys.radiologfs.rotate_kbytes=6000
+persist.service.uploadlog.enable=1
+persist.sys.sltntc.enable=1
+ro.com.android.dataroaming=false
+ro.audio.monitorRotation=true
+ro.support_one_handed_mode=true
+ro.com.google.lens.oem_camera_package=com.nothing.camera
+ro.camerax.extensions.enabled=true
+persist.sys.minidump.update.category=0
+
+### ROOT: /mnt/c/NothingPort/Extracted/vendor
+
+--- /mnt/c/NothingPort/Extracted/vendor/build.prop ---
+ro.product.vendor.brand=Nothing
+ro.product.vendor.device=Asteroids
+ro.product.vendor.manufacturer=Nothing
+ro.product.vendor.model=A059
+ro.product.vendor.name=Asteroids
+ro.product.model_for_attestation=
+ro.product.brand_for_attestation=
+ro.product.name_for_attestation=
+ro.vendor.product.cpu.abilist=arm64-v8a
+ro.vendor.product.cpu.abilist32=
+ro.vendor.product.cpu.abilist64=arm64-v8a
+ro.vendor.build.date=Tue Nov 18 15:51:00 CST 2025
+ro.vendor.build.date.utc=1763452260
+ro.vendor.build.fingerprint=Nothing/Asteroids/Asteroids:14/UKQ1.250612.001/2511181551:user/release-keys
+ro.vendor.build.id=UKQ1.250612.001
+ro.vendor.build.tags=release-keys
+ro.vendor.build.type=user
+ro.vendor.build.version.incremental=2511181551
+ro.vendor.build.version.release=14
+ro.vendor.build.version.release_or_codename=14
+ro.vendor.build.version.sdk=34
+ro.vendor.nothing.feature.base=0x800001004458438124a040106b4247b97ffL
+ro.vendor.nothing.feature.diff.device.Asteroids=0x5a38fc01acc038d140ad44002d0842080L
+ro.vendor.nothing.feature.diff.device.Galaga=0x50704c890ec02cd3a13f4d02250c42080L
+ro.vendor.nothing.feature.diff.device.Metroid=0x201aba7621a5c028d100ad44003d1842080L
+ro.vendor.nothing.feature.diff.device.Pacman=0x240304400040128d3493f4d00250c42080L
+ro.vendor.nothing.feature.diff.device.PacmanPro=0x40304400040128db493f4d00250c42080L
+ro.vendor.nothing.feature.diff.device.Pong=0x3044002001aa4144ac04803d1842000L
+ro.vendor.nothing.feature.diff.device.Spacewar=0x2040000401aa4142ac041a032c34800L
+ro.vendor.nothing.feature.diff.device.Tetris=0x4030440818012cf3b13f4d02250c401c0L
+ro.vendor.nothing.feature.diff.plus.Asteroids=0x4000000000000000000000L
+ro.vendor.nothing.feature.diff.product.Asteroids=0x0
+ro.vendor.nothing.feature.diff.product.AsteroidsEEA=0x8000000000000000000000L
+ro.vendor.nothing.feature.diff.product.AsteroidsIND=0x10000000000000000000000L
+ro.vendor.nothing.feature.diff.product.AsteroidsJPN=0x120000000000000000000000L
+ro.vendor.nothing.feature.diff.product.AsteroidsPro=0x100000000000000000000000L
+ro.vendor.nothing.feature.diff.product.AsteroidsProEEA=0x108000000000000000000000L
+ro.vendor.nothing.feature.diff.product.AsteroidsProIND=0x10000000000000000000000L
+ro.vendor.nothing.feature.diff.product.AsteroidsProTUR=0x20100000000000000000000000L
+ro.vendor.nothing.feature.diff.product.AsteroidsTUR=0x20000000000000000000000000L
+ro.vendor.nothing.feature.diff.product.GalagaEEA=0x8000000000000000000000L
+ro.vendor.nothing.feature.diff.product.GalagaIND=0x10000000000000000000000L
+ro.vendor.nothing.feature.diff.product.GalagaJPN=0x120000000000000000000000L
+ro.vendor.nothing.feature.diff.product.MetroidEEA=0x8000000000000000000000L
+ro.vendor.nothing.feature.diff.product.MetroidIND=0x10000000000000000000000L
+ro.vendor.nothing.feature.diff.product.MetroidJPN=0x20000000000000000000000L
+ro.vendor.nothing.feature.diff.product.MetroidTUR=0x20000000000000000000000000L
+ro.vendor.nothing.feature.diff.product.PacmanEEA=0x8000000000000000000000L
+ro.vendor.nothing.feature.diff.product.PacmanIND=0x10000000000000000000000L
+ro.vendor.nothing.feature.diff.product.PacmanJPN=0x20000000000000000000000L
+ro.vendor.nothing.feature.diff.product.PacmanProEEA=0x8000000000000000000000L
+ro.vendor.nothing.feature.diff.product.PacmanProIND=0x10000000000000000000000L
+ro.vendor.nothing.feature.diff.product.Pong=0x0
+ro.vendor.nothing.feature.diff.product.PongEEA=0x8000000000000000000000L
+ro.vendor.nothing.feature.diff.product.PongIND=0x10000000000000000000000L
+ro.vendor.nothing.feature.diff.product.Spacewar=0x0
+ro.vendor.nothing.feature.diff.product.SpacewarEEA=0x8000000000000000000000L
+ro.vendor.nothing.feature.diff.product.TetrisEEA=0x8000000000000000000000L
+ro.vendor.nothing.feature.diff.product.TetrisIND=0x10000000000000000000000L
+ro.vendor.nothing.feature.diff.product.TetrisTUR=0x20000000000000000000000000L
+ro.build.shutdown.watchdog.timeout=120
+ro.vendor.display.array.lux=0,1,4,10,25,60,150,390,620,750,1000,1300,1700,2800,3500,4500,7000,8000
+ro.vendor.display.array.backlight=366,366,551,838,1187,1291,1339,1490,1621,1693,1866,2009,2154,2394,2477,2946,2946,3442
+ro.vendor.display.array.hbm.minlux=7000,18000,38000
+ro.vendor.display.array.hbm.maxlux=8000,20000,40000
+ro.vendor.display.array.hbm.backlight=3442,3682,4094
+ro.vendor.display.array.nits=7,7,14,34,70,84,90,111,132,145,178,211,248,318,344,500,500,700
+ro.vendor.display.array.auto.nits=7,7,14,34,70,84,90,111,132,145,178,211,248,318,344,500,500,700,850,1174
+ro.vendor.display.array.auto.lux=0,1,4,10,25,60,150,390,620,750,1000,1300,1700,2800,3500,4500,7000,8000,20000,40000
+ro.vendor.display.array.auto.backlight=366,366,551,838,1187,1291,1339,1490,1621,1693,1866,2009,2154,2394,2477,2946,2946,3442,3682,4094
+ro.vendor.display.normal.maxbacklight=3442
+ro.vendor.display.normal.minbacklight=50
+ro.vendor.display.hbm.maxbacklight=4095
+ro.vendor.display.safe.backlight=2946
+ro.vendor.display.user.control.lux=0,100,1000,2500,4500,8000
+ro.vendor.display.low_brightness_threshold=0.345
+ro.vendor.display.thermal_limit_brightness=4095,3877,3610,3442,2946,2802,2659,2494,2340,2161,1961
+ro.vendor.display.game_mode.min.backlight=1961
+vendor.display.enable_ic_hw_roundedcorner=1
+ro.vendor.display.set_doze_fps_modeid=3
+vendor.display.use_layer_ext=1
+ro.vndk.version=34
+ro.bionic.arch=arm64
+ro.bionic.cpu_variant=kryo300
+ro
+
+[SECTION TRUNCATED BY COMPACT REPORT GENERATOR]
+
+
+=================================================================
+SECTION: 11_NOTHING_COMPONENTS.txt
+=================================================================
+==================================================
+NOTHING-SPECIFIC APPLICATIONS AND REFERENCES
+Generated: Tue Dec 22 22:57:32 +10 2026
+==================================================
+
+### Candidate APK files
+/mnt/c/NothingPort/Extracted/odm/overlayfs_origin/system_ext/ldu/app/LiveDemo.apk
+/mnt/c/NothingPort/Extracted/product/app/CalculatorGoogle/CalculatorGoogle.apk
+/mnt/c/NothingPort/Extracted/product/app/CalendarGoogle/CalendarGoogle.apk
+/mnt/c/NothingPort/Extracted/product/app/Chrome64/Chrome64.apk
+/mnt/c/NothingPort/Extracted/product/app/DeskClockGoogle/DeskClockGoogle.apk
+/mnt/c/NothingPort/Extracted/product/app/DeviceStatisticsService/DeviceStatisticsService.apk
+/mnt/c/NothingPort/Extracted/product/app/Drive/Drive.apk
+/mnt/c/NothingPort/Extracted/product/app/Gemini/Gemini.apk
+/mnt/c/NothingPort/Extracted/product/app/Gmail2/Gmail2.apk
+/mnt/c/NothingPort/Extracted/product/app/GoogleContacts/GoogleContacts.apk
+/mnt/c/NothingPort/Extracted/product/app/GoogleLocationHistory/GoogleLocationHistory.apk
+/mnt/c/NothingPort/Extracted/product/app/Keep/Keep.apk
+/mnt/c/NothingPort/Extracted/product/app/LatinImeGoogle/LatinImeGoogle.apk
+/mnt/c/NothingPort/Extracted/product/app/Maps/Maps.apk
+/mnt/c/NothingPort/Extracted/product/app/Meet/Meet.apk
+/mnt/c/NothingPort/Extracted/product/app/MobileFeliCaClient/MobileFeliCaClient.apk
+/mnt/c/NothingPort/Extracted/product/app/MobileFeliCaMenuMainApp/MobileFeliCaMenuMainApp.apk
+/mnt/c/NothingPort/Extracted/product/app/MobileFeliCaSettingApp/MobileFeliCaSettingApp.apk
+/mnt/c/NothingPort/Extracted/product/app/MobileFeliCaWebPluginBoot/MobileFeliCaWebPluginBoot.apk
+/mnt/c/NothingPort/Extracted/product/app/NothingWeather/NothingWeather.apk
+/mnt/c/NothingPort/Extracted/product/app/Photos/Photos.apk
+/mnt/c/NothingPort/Extracted/product/app/RideModeAudio/RideModeAudio.apk
+/mnt/c/NothingPort/Extracted/product/app/SpeechServicesByGoogle/SpeechServicesByGoogle.apk
+/mnt/c/NothingPort/Extracted/product/app/SwitchAccess/SwitchAccess.apk
+/mnt/c/NothingPort/Extracted/product/app/TrichromeLibrary64/TrichromeLibrary64.apk
+/mnt/c/NothingPort/Extracted/product/app/Videos/Videos.apk
+/mnt/c/NothingPort/Extracted/product/app/WebViewGoogle64/WebViewGoogle64.apk
+/mnt/c/NothingPort/Extracted/product/app/YTMusic/YTMusic.apk
+/mnt/c/NothingPort/Extracted/product/app/YouTube/YouTube.apk
+/mnt/c/NothingPort/Extracted/product/app/arcore/arcore.apk
+/mnt/c/NothingPort/Extracted/product/app/com.google.android.modulemetadata/com.google.android.modulemetadata.apk
+/mnt/c/NothingPort/Extracted/product/app/com.google.mainline.adservices/com.google.mainline.adservices.apk
+/mnt/c/NothingPort/Extracted/product/app/com.google.mainline.telemetry/com.google.mainline.telemetry.apk
+/mnt/c/NothingPort/Extracted/product/app/datastatusnotification/datastatusnotification.apk
+/mnt/c/NothingPort/Extracted/product/app/remoteSimLockAuthentication/remoteSimLockAuthentication.apk
+/mnt/c/NothingPort/Extracted/product/app/remotesimlockservice/remotesimlockservice.apk
+/mnt/c/NothingPort/Extracted/product/app/talkback/talkback.apk
+/mnt/c/NothingPort/Extracted/product/app/uimgbaservice/uimgbaservice.apk
+/mnt/c/NothingPort/Extracted/product/app/uimlpaservice/uimlpaservice.apk
+/mnt/c/NothingPort/Extracted/product/app/uimremoteclient/uimremoteclient.apk
+/mnt/c/NothingPort/Extracted/product/app/uimremoteserver/uimremoteserver.apk
+/mnt/c/NothingPort/Extracted/product/overlay/CIT_Asteroids.apk
+/mnt/c/NothingPort/Extracted/product/overlay/CIT_Asteroids_PRO.apk
+/mnt/c/NothingPort/Extracted/product/overlay/CaptivePortalLoginFrameworkOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/CarrierConfigResCommon_Sys.apk
+/mnt/c/NothingPort/Extracted/product/overlay/CarrierConfig_Sys_All.apk
+/mnt/c/NothingPort/Extracted/product/overlay/CellBroadcastReceiverResCommon_Sys.apk
+/mnt/c/NothingPort/Extracted/product/overlay/CellBroadcastService_All.apk
+/mnt/c/NothingPort/Extracted/product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/EssentialSpace_All.apk
+/mnt/c/NothingPort/Extracted/product/overlay/EssentialSpace_Asteroids.apk
+/mnt/c/NothingPort/Extracted/product/overlay/EssentialSpace_Asteroids_PRO.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_DemoApp.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_EssentialIntelligence.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_EssentialSpace.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_HearthStone.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_Launcher.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_NothingAccountOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_NothingSettingsOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_NtThirdParty.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_SettingsIntelligenceOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_SystemUI.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_UserGuide.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_Wallpaper.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ExtraDark_Weather.apk
+/mnt/c/NothingPort/Extracted/product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/FrameworksResCommon_Sys.apk
+/mnt/c/NothingPort/Extracted/product/overlay/FrameworksResCommon_Sys_All.apk
+/mnt/c/NothingPort/Extracted/product/overlay/FrameworksResCommon_Sys_Asteroids.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlayASI.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlayCommon.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlayComms.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlayGSA.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlayGeotz.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlayHealthConnect.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlayODAD.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlayPersonalSafety.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlayPhotos.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlaySearchSelector.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GmsConfigOverlayTetheringEntitlement.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GoogleDeviceLockControllerOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GoogleDocumentsUIOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GoogleExtServicesConfigOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GoogleHealthFitnessFrameworkOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GooglePermissionControllerFrameworkOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/GooglePermissionControllerOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/ModuleMetadataGoogleOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NcmTetheringResCommon_Sys.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NetworkStack_All.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsConfigOverlaySafetyCenter.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsConfigOverlaySettings.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsConfigOverlaySettingsProvider.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsConfigOverlaySystemUI.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionALL.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionEEA.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionIND.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionJPN.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionProEEA.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionProIND.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionProJPN.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionProROW.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionProTUR.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionROW.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtGmsVBAOverlayRegionTUR.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtPermissionControllerOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtPersonalSafetyConfigOverlaySettings.apk
+/mnt/c/NothingPort/Extracted/product/overlay/NtTurboConfigOverlaySettings.apk
+/mnt/c/NothingPort/Extracted/product/overlay/SettingsProvider_All.apk
+/mnt/c/NothingPort/Extracted/product/overlay/SettingsResCommon_Sys.apk
+/mnt/c/NothingPort/Extracted/product/overlay/Settings_All.apk
+/mnt/c/NothingPort/Extracted/product/overlay/SystemUIResCommon_Sys.apk
+/mnt/c/NothingPort/Extracted/product/overlay/SystemUI_All.apk
+/mnt/c/NothingPort/Extracted/product/overlay/SystemUI_Asteroids.apk
+/mnt/c/NothingPort/Extracted/product/overlay/TeleService__nosdcard__auto_generated_characteristics_rro.apk
+/mnt/c/NothingPort/Extracted/product/overlay/TelecommResCommon_Sys.apk
+/mnt/c/NothingPort/Extracted/product/overlay/TelephonyProvider__nosdcard__auto_generated_characteristics_rro.apk
+/mnt/c/NothingPort/Extracted/product/overlay/TelephonyResCommon_Sys.apk
+/mnt/c/NothingPort/Extracted/product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/WifiResCommonMainline_Sys.apk
+/mnt/c/NothingPort/Extracted/product/overlay/WifiResCommon_Sys.apk
+/mnt/c/NothingPort/Extracted/product/overlay/aptxalsOverlay.apk
+/mnt/c/NothingPort/Extracted/product/overlay/framework-res__nosdcard__auto_generated_characteristics_rro.apk
+/mnt/c/NothingPort/Extracted/product/overlayfs_origin/system/noth/priv-app/EssentialRecorder/EssentialRecorder.apk
+/mnt/c/NothingPort/Extracted/product/overlayfs_origin/system/noth/priv-app/EssentialSpace/EssentialSpace.apk
+/mnt/c/NothingPort/Extracted/product/overlayfs_origin/system/noth/priv-app/NothingLockGlimpse/NothingLockGlimpse.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/AICorePrebuilt/AICorePrebuilt.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/ANGLE/ANGLE.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/AndroidAutoStub/AndroidAutoStub.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/AndroidSystemIntelligence/AndroidSystemIntelligence.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/ConfigUpdater/ConfigUpdater.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/CrossDeviceServices/CrossDeviceServices.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/EssentialIntelligence/EssentialIntelligence.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/EuiccGoogle/EuiccGoogle.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/FamilyLinkParentalControls/FamilyLinkParentalControls.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/FilesGoogle/FilesGoogle.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/GWP/GWP.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/GmsCore/GmsCore.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/GmsCore/m/independent/AndroidPlatformServices/AndroidPlatformServices.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/GoogleDialer/GoogleDialer.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/GoogleRestore/GoogleRestore.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/ImsServiceEntitlement/ImsServiceEntitlement.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/Messages/Messages.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/NothingAccount/NothingAccount.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/NothingUserGuide/NothingUserGuide.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/OdadPrebuilt/OdadPrebuilt.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/PersonalSafety/PersonalSafety.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/Phonesky/Phonesky.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/PrivateComputeServices/PrivateComputeServices.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/SearchSelector/SearchSelector.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/SettingsIntelligence/SettingsIntelligence.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/TetheringEntitlement/TetheringEntitlement.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/Turbo/Turbo.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/Velvet/Velvet.apk
+/mnt/c/NothingPort/Extracted/product/priv-app/Wellbeing/Wellbeing.apk
+/mnt/c/NothingPort/Extracted/system/system/app/BasicDreams/BasicDreams.apk
+/mnt/c/NothingPort/Extracted/system/system/app/BluetoothMidiService/BluetoothMidiService.apk
+/mnt/c/NothingPort/Extracted/system/system/app/BookmarkProvider/BookmarkProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-hdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-ldpi.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-mdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-tvdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-xhdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-xxhdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle-xxxhdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CarrierDefaultApp/CarrierDefaultApp.apk
+/mnt/c/NothingPort/Extracted/system/system/app/CertInstaller/CertInstaller.apk
+/mnt/c/NothingPort/Extracted/system/system/app/EasterEgg/EasterEgg.apk
+/mnt/c/NothingPort/Extracted/system/system/app/FPS/FPS.apk
+/mnt/c/NothingPort/Extracted/system/system/app/FTTerminalTest/FTTerminalTest.apk
+/mnt/c/NothingPort/Extracted/system/system/app/GfDisplayTest/GfDisplayTest.apk
+/mnt/c/NothingPort/Extracted/system/system/app/GoogleEuiccPartner_Asteroids/GoogleEuiccPartner_Asteroids.apk
+/mnt/c/NothingPort/Extracted/system/system/app/GoogleExtShared/GoogleExtShared.apk
+/mnt/c/NothingPort/Extracted/system/system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk
+/mnt/c/NothingPort/Extracted/system/system/app/HTMLViewer/HTMLViewer.apk
+/mnt/c/NothingPort/Extracted/system/system/app/KeyChain/KeyChain.apk
+/mnt/c/NothingPort/Extracted/system/system/app/NothingCompanionDeviceManager/NothingCompanionDeviceManager.apk
+/mnt/c/NothingPort/Extracted/system/system/app/NothingWallpapersBasicColorStub/NothingWallpapersBasicColorStub.apk
+/mnt/c/NothingPort/Extracted/system/system/app/NothingWallpapersStub/NothingWallpapersStub.apk
+/mnt/c/NothingPort/Extracted/system/system/app/PacProcessor/PacProcessor.apk
+/mnt/c/NothingPort/Extracted/system/system/app/PartnerBookmarksProvider/PartnerBookmarksProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/app/PrintSpooler/PrintSpooler.apk
+/mnt/c/NothingPort/Extracted/system/system/app/SecureElement/SecureElement.apk
+/mnt/c/NothingPort/Extracted/system/system/app/SimAppDialog/SimAppDialog.apk
+/mnt/c/NothingPort/Extracted/system/system/app/Stk/Stk.apk
+/mnt/c/NothingPort/Extracted/system/system/app/Traceur/Traceur.apk
+/mnt/c/NothingPort/Extracted/system/system/app/WallpaperBackup/WallpaperBackup.apk
+/mnt/c/NothingPort/Extracted/system/system/etc/security/fsverity/BuildManifest.apk
+/mnt/c/NothingPort/Extracted/system/system/framework/framework-res.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/BackupRestoreConfirmation/BackupRestoreConfirmation.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/BuiltInPrintService/BuiltInPrintService.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/CalendarProvider/CalendarProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/CallLogBackup/CallLogBackup.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/CellBroadcastLegacyApp/CellBroadcastLegacyApp.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/ContactsProvider/ContactsProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/CredentialManager/CredentialManager.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DiagSwitch/DiagSwitch.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-hdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-ldpi.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-mdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-tvdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-xhdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-xxhdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle-xxxhdpi.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DownloadProvider/DownloadProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DownloadProviderUi/DownloadProviderUi.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/E2eeContactKeysProvider/E2eeContactKeysProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/FactoryTest/FactoryTest.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/FusedLocation/FusedLocation.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/GrantPermission/GrantPermission.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/InputDevices/InputDevices.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/IntentResolver/IntentResolver.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/LocalTransport/LocalTransport.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/ManagedProvisioning/ManagedProvisioning.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/MediaProviderLegacy/MediaProviderLegacy.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/MmsService/MmsService.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/MtpService/MtpService.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/NetworkStackGoogle/NetworkStackGoogle-arm64_v8a.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/NothingAppService/NothingAppService.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/NothingAudioEffectService/NothingAudioEffectService.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/NothingSoundRecorder/NothingSoundRecorder.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/NothingX/NothingX.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/ONS/ONS.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/ProxyHandler/ProxyHandler.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/SettingsProvider/SettingsProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/SharedStorageBackup/SharedStorageBackup.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/Shell/Shell.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/SoundPicker/SoundPicker.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/TagGoogle/TagGoogle.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/TeleService/TeleService.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/Telecom/Telecom.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/TelephonyProvider/TelephonyProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk
+/mnt/c/NothingPort/Extracted/system/system/priv-app/VpnDialogs/VpnDialogs.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/AccessibilityMenu/AccessibilityMenu.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/AtFwd2/AtFwd2.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/DynamicDDSService/DynamicDDSService.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/FrameworksUtilsSysService/FrameworksUtilsSysService.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/GameDashboard/GameDashboard.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/NothingProxy/NothingProxy.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/NtThirdParty/NtThirdParty.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/PowerOffAlarm/PowerOffAlarm.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/QCC/QCC.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/QdcmFF/QdcmFF.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/ScreenshotEditor/ScreenshotEditor.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/SimContact/SimContact.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/WigigTetheringRRO/WigigTetheringRRO.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/aptxacu/aptxacu.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/atfwd/atfwd.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/colorservice/colorservice.apk
+/mnt/c/NothingPort/Extracted/system_ext/app/workloadclassifier/workloadclassifier.apk
+/mnt/c/NothingPort/Extracted/system_ext/etc/security/fsverity/BuildManifestSystemExt.apk
+/mnt/c/NothingPort/Extracted/system_ext/overlay/NothingGalleryConfigOverlay.apk
+/mnt/c/NothingPort/Extracted/system_ext/overlay/NothingLauncherConfigOverlay.apk
+/mnt/c/NothingPort/Extracted/system_ext/overlay/NothingWallpaperConfigOverlay.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/AvatarPicker/AvatarPicker.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/CIT/CIT.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/CarrierConfig/CarrierConfig.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/EmergencyInfoGms/EmergencyInfoGms.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/GlyphNotification/GlyphNotification.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/LogKit/LogKit.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NTAppLocker/NTAppLocker.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NTCamera/NTCamera.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NTGallery/NTGallery.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NTGalleryMediaProxy/NTGalleryMediaProxy.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NothingAIWidget/NothingAIWidget.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NothingAgreement/NothingAgreement.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NothingCardLab/NothingCardLab.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NothingCardService/NothingCardService.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NothingExperience/NothingExperience.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NothingIntroduction16/NothingIntroduction16.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NothingLauncher3/NothingLauncher3.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NothingOfflineOtaUpdate/NothingOfflineOtaUpdate.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NothingPAIStub/NothingPAIStub.apk
+/mnt/c/NothingPort/Extracted/system_ext/priv-app/NothingSettings/NothingSettings.apk
+/mnt/c/NothingPort/Ext
+
+[SECTION TRUNCATED BY COMPACT REPORT GENERATOR]
+
+
+=================================================================
+SECTION: 12_DEPENDENCIES.txt
+=================================================================
+==================================================
+CROSS-COMPONENT DEPENDENCY MAP
+Generated: Tue Dec 22 22:59:53 +10 2026
+==================================================
+
+### References between Nothing packages in decoded Smali
+    886 Lcom/nothing/launcher/P
+    769 Lcom/nothing/proxy/wifi/NothingWifiTrackService
+    632 Lcom/nothing/cardhost/h
+    580 Lcom/nothing/launcher/widgets/view/NtWidgetsFullSheet
+    522 Lcom/nothing/cardservice/CardWidgetMetaInfo
+    503 Lcom/nothing/proxy/power/pjy
+    497 Lcom/nothing/essential/search/data/model/SearchType
+    467 Lcom/nothing/cardhost/f
+    459 Lcom/nothing/launcher/privatespace/a
+    442 Lcom/nothing/launcher/privatespace/view/PrivateSpaceContainerView
+    435 Lcom/nothing/launcher/allapps/a
+    430 Lcom/nothing/proxy/thermal/g
+    351 Lcom/nothing/launcher/widgets/view/NtWidgetPickerDetails
+    346 Lcom/nothing/launcher/card/CardWidgetProviderInfo
+    338 Lcom/nothing/proxy/wifi/atb
+    337 Lcom/nothing/launcher/privatespace/edit/EditPrivateAppsFragment
+    332 Lcom/nothing/cardwidget/battery/view/BatteryCellView
+    322 Lcom/nothing/essential/search/data/model/SearchResult
+    322 Lcom/nothing/cardwidget/mediaplayer/view/MediaPlayerContainerView
+    312 Lcom/nothing/cardwidget/mediaplayer/view/ViewPagerAdapter
+    310 Lcom/nothing/launcher/allapps/search/NTLauncherAllAppsContainerView
+    288 Lcom/nothing/cardservice/ShareWidgetInfo
+    273 Lcom/nothing/launcher/ossupport/onlineconfig/ConfigLoader
+    268 Lcom/nothing/cardwidget/battery/view/BatteryContainerView
+    266 Lcom/nothing/essential/search/sdk/data/EssentialSearchResultV2
+    263 Lcom/nothing/launcher/b$a
+    255 Lcom/nothing/proxy/sleeptight/ihd
+    254 Lcom/nothing/launcher/privatespace/b
+    253 Lcom/nothing/launcher/search/es/a
+    253 Lcom/nothing/launcher/card/A
+    250 Lcom/nothing/launcher/card/D
+    250 Lcom/nothing/cardwidget/utils/AsyncServiceBinder
+    246 Lcom/nothing/launcher/setup/SetupThemeContainer
+    245 Lcom/nothing/launcher/allapps/smart/SmartFullSheet
+    235 Lcom/nothing/proxy/thermal/SceneManager$Scene
+    235 Lcom/nothing/launcher/NTHiddenAppsPagedView
+    234 Lcom/nothing/cardwidget/aiwidget/AIServiceBinderHelper
+    228 Lcom/nothing/proxy/thermal/SceneManager
+    228 Lcom/nothing/essential/search/data/model/ContactSearchResult
+    224 Lcom/nothing/launcher/c
+    223 Lcom/nothing/launcher/ossupport/onlineconfig/ResultBean
+    214 Lcom/nothing/proxy/power/ihd
+    214 Lcom/nothing/cardwidget/pedometer/PedometerContainer
+    211 Lcom/nothing/cardwidget/pedometer/PedometerViewPagerAdapter
+    208 Lcom/nothing/launcher/views/AllAppGuideView
+    206 Lcom/nothing/proxy/bnv$eoj
+    203 Lcom/nothing/launcher/privatespace/PrivateSpaceController
+    201 Lcom/nothing/launcher/popup/NTPopupContainer
+    200 Lcom/nothing/launcher/folder/customisation/FolderCustomisationView
+    199 Lcom/nothing/proxy/thermal/g$ztk
+    199 Lcom/nothing/launcher/ossupport/apptrack/AppTrackProxyWrapper
+    191 Lcom/nothing/cardwidget/NTTextClock
+    190 Lcom/nothing/launcher/card/E
+    188 Lcom/nothing/cardwidget/AodAnalogClock
+    186 Lcom/nothing/launcher/setup/b
+    184 Lcom/nothing/cardwidget/NTPageIndicatorDot
+    184 Lcom/nothing/cardservice/CardWidgetViewInfo
+    182 Lcom/nothing/cardwidget/mediaplayer/view/ViewPagerAdapter$FirstPageViewHolder
+    181 Lcom/nothing/proxy/generategingtone/pjy
+    181 Lcom/nothing/launcher/views/NTBubbleTextView
+    180 Lcom/nothing/launcher/setup/a
+    175 Lcom/nothing/launcher/widget/a
+    175 Lcom/nothing/launcher/apppredict/DataWithTimestamp
+    172 Lcom/nothing/aiwidget/IAIWidgetView
+    170 Lcom/nothing/launcher/widgets/view/NtDescribePageView
+    169 Lcom/nothing/launcher/apppredict/AppEvent
+    165 Lcom/nothing/proxy/power/BatteryHealthService
+    159 Lcom/nothing/launcher/ossupport/core/NothingOSCore
+    157 Lcom/nothing/launcher/privatespace/edit/EditPrivateAppsContainerView
+    155 Lcom/nothing/essential/search/data/repository/qs/cards/impls/c
+    151 Lcom/nothing/proxy/other/server/DownloadUtils
+    150 Lcom/nothing/cardwidget/R$attr
+    149 Lcom/nothing/cardwidget/battery/AttributeHelper
+    148 Lcom/nothing/launcher/setting/PreviewItemFragment
+    147 Lcom/nothing/experience/App
+    145 Lcom/nothing/cardwidget/mediaplayer/view/MediaPlayerContainerView$StartUpState
+    144 Lcom/nothing/cardwidget/BlinkChronometer
+    142 Lcom/nothing/launcher/b
+    141 Lcom/nothing/cardwidget/pedometer/PedometerCalendarView
+    140 Lcom/nothing/launcher/folder/emoji/EmojiSelectPanelLayout
+    136 Lcom/nothing/essential/search/sdk/data/CurrentConditionsForEsV2
+    135 Lcom/nothing/proxy/NothingService
+    135 Lcom/nothing/essential/search/data/model/GallerySearchResult
+    133 Lcom/nothing/proxy/other/ocs
+    132 Lcom/nothing/launcher/apppredict/OrderData
+    130 Lcom/nothing/launcher/allapps/smart/z
+    129 Lcom/nothing/launcher/folder/customisation/CustomPreview
+    129 Lcom/nothing/launcher/apppredict/OrderEvent
+    129 Lcom/nothing/cardwidget/pedometer/PedometerViewPagerAdapter$PedometerWalkingViewHolder
+    127 Lcom/nothing/experience/datas/smq
+    127 Lcom/nothing/cardwidget/AodTextClock
+    126 Lcom/nothing/proxy/experience/ztk
+    126 Lcom/nothing/launcher/setting/screenlayout/a
+    126 Lcom/nothing/launcher/setting/allapp/AllAppSettingsFragment
+    126 Lcom/nothing/cardparser/CardView
+    125 Lcom/nothing/launcher/widgets/view/S
+    125 Lcom/nothing/launcher/card/K
+    123 Lcom/nothing/launcher/popup/d
+    122 Lcom/nothing/essential/search/data/model/RecordResult
+    120 Lcom/nothing/search/bean/launcher/SearchAppBitmapInfo
+    120 Lcom/nothing/launcher/widgets/view/NtEnterWidgetsTipView
+    120 Lcom/nothing/cardservice/bean/AiWidgetMetaInfo
+    119 Lcom/nothing/proxy/onlineconfig/lmr
+    119 Lcom/nothing/launcher/ossupport/apptrack/AppTrackProxyWrapper$Companion
+    119 Lcom/nothing/experience/service/qfd
+    119 Lcom/nothing/cardwidget/mediaplayer/view/HorizontalScrollReboundView
+    119 Lcom/nothing/cardservice/BaseShareInfo
+    118 Lcom/nothing/proxy/thermal/ztk
+    117 Lcom/nothing/essential/search/sdk/data/KnowledgeDataV2
+    117 Lcom/nothing/essential/search/data/model/SmsSearchResult
+    116 Lcom/nothing/launcher/setup/WallpaperScreenContainer
+    116 Lcom/nothing/cardservice/AiWidgetInfo
+    115 Lcom/nothing/launcher/setting/iconpack/IconPackPickerFragment
+    115 Lcom/nothing/launcher/popup/A
+    115 Lcom/nothing/essential/search/sdk/data/ErrorType
+    115 Lcom/nothing/cardservice/bean/CardMetaInfoExt3
+    113 Lcom/nothing/essential/search/data/model/CalendarInfoDetails
+    111 Lcom/nothing/launcher/search/es/DebugESFeatureActivity
+    110 Lcom/nothing/proxy/thermal/g$bnv
+    110 Lcom/nothing/proxy/thermal/fpi
+    110 Lcom/nothing/cardservice/ShareStickerInfo
+    109 Lcom/nothing/launcher/privatespace/viewmodel/a
+    109 Lcom/nothing/experience/utils/ocs
+    108 Lcom/nothing/essential/search/data/model/ProfileGridIconType
+    108 Lcom/nothing/cardwidget/mediaplayer/view/ViewPagerAdapter$SecondPageViewHolder
+    108 Lcom/nothing/cardwidget/CompassView
+    107 Lcom/nothing/launcher/ossupport/onlineconfig/ContentBean
+    104 Lcom/nothing/essential/search/data/model/FilesSearchResult
+    103 Lcom/nothing/essential/search/data/model/ProfileGridIcon
+    102 Lcom/nothing/proxy/bt/BluetoothTrackService
+    102 Lcom/nothing/launcher/popup/NTPopupContainer$b
+    101 Lcom/nothing/essential/search/sdk/data/TranslationDataV2
+    101 Lcom/nothing/essential/search/data/model/CalendarSearchResult
+    101 Lcom/nothing/cardhost/j
+    100 Lcom/nothing/essential/search/sdk/data/LocationForEsV2
+     99 Lcom/nothing/search/bean/launcher/WidgetItemInfo
+     98 Lcom/nothing/launcher/allapps/search/NTAppsSearchContainerLayout
+     98 Lcom/nothing/cardwidget/AodAnalogClock$TintInfo
+     97 Lcom/nothing/launcher/privatespace/view/b
+     97 Lcom/nothing/launcher/ossupport/onlineconfig/ConfigLoader$GrabConfigsParam
+     97 Lcom/nothing/launcher/card/p
+     96 Lcom/nothing/proxy/thermal/p
+     96 Lcom/nothing/essential/search/data/model/FileInfoDetails
+     94 Lcom/nothing/essential/search/data/model/ToolsSearchResult
+     93 Lcom/nothing/proxy/thermal/ocs
+     93 Lcom/nothing/essential/search/data/model/QSTileSearchResult
+     93 Lcom/nothing/cardwidget/battery/view/BatterySmallContainerView
+     92 Lcom/nothing/launcher/ossupport/onlineconfig/EventWeightConfig
+     91 Lcom/nothing/launcher/card/o
+     91 Lcom/nothing/experience/service/ocs
+     91 Lcom/nothing/experience/network/ThreadPoolManager
+     91 Lcom/nothing/essential/search/sdk/data/DailyForecastForEsV2
+     91 Lcom/nothing/cardservice/bean/AccountInfo
+     89 Lcom/nothing/launcher/ossupport/onlineconfig/SmartCategoryConfig
+     88 Lcom/nothing/launcher/track/ReportDataWorker
+     88 Lcom/nothing/cardwidget/mediaplayer/view/MediaPlayerPagerView
+     87 Lcom/nothing/cardwidget/mediaplayer/utils/MusicDataHelper
+     87 Lcom/nothing/cardwidget/battery/BatteryConfig$BatteryState
+     86 Lcom/nothing/essential/search/sdk/data/AllWeatherInfoForEsV2
+     86 Lcom/nothing/essential/search/data/model/ContactPhone
+     85 Lcom/nothing/search/bean/launcher/AppSearchInfo
+     85 Lcom/nothing/essential/search/sdk/data/NewsDataV2
+     83 Lcom/nothing/essential/search/sdk/data/WeatherResultV2
+     83 Lcom/nothing/cardwidget/RemoteServiceView
+     83 Lcom/nothing/cardparser/CardView$AsyncParseTask
+     82 Lcom/nothing/essential/search/data/model/SearchableAppResult
+     81 Lcom/nothing/essential/search/sdk/data/HourlyForecastForEsV2
+     81 Lcom/nothing/essential/search/data/model/SystemSettingsResult
+     80 Lcom/nothing/proxy/power/pjy$pjy
+     80 Lcom/nothing/launcher/ossupport/vibrate/VibrateProxyWrapper
+     80 Lcom/nothing/essential/search/sdk/data/Forecasts1DayForEsV2
+     79 Lcom/nothing/launcher/i
+     78 Lcom/nothing/proxy/privatespace/lmr$pjy
+     78 Lcom/nothing/essential/search/sdk/data/WindSpeedForEsV2
+     78 Lcom/nothing/cardservice/sharewidget/sticker/StickerView
+     78 Lcom/nothing/cardservice/UserInfo
+     77 Lcom/nothing/launcher/setting/screenlayout/ScreenLayoutConfigFragment
+     76 Lcom/nothing/search/bean/settings/SettingsEntity
+     76 Lcom/nothing/launcher/privatespace/b$a
+     75 Lcom/nothing/search/bean/launcher/WidgetSearchInfo
+     75 Lcom/nothing/proxy/wifi/bnv
+     75 Lcom/nothing/essential/search/sdk/data/NewsDataV2$NewsItemV2
+     75 Lcom/nothing/cardservice/UserAvatar
+     74 Lcom/nothing/launcher/widgets/view/NtLauncherWidgetsSearchBar
+     73 Lcom/nothing/launcher/widgets/view/NtWidgetsPageView
+     73 Lcom/nothing/launcher/search/SearchBoardActivity
+     73 Lcom/nothing/essential/search/sdk/data/AirQualityForEsV2
+     72 Lcom/nothing/essential/search/sdk/data/UVIndexForEsV2
+     72 Lcom/nothing/cardwidget/battery/BatteryStateManager
+     71 Lcom/nothing/proxy/power/qfd
+     71 Lcom/nothing/launcher/folder/NTFolderNameEditText
+     71 Lcom/nothing/launcher/allapps/smart/SmartFolderContainer
+     71 Lcom/nothing/essential/search/data/model/GoogleSearchResult
+     70 Lcom/nothing/launcher/shortcuts/NTDeepShortcutView
+     70 Lcom/nothing/launcher/allapps/net/AppDto
+     70 Lcom/nothing/essential/search/sdk/data/PressureForEsV2
+     69 Lcom/nothing/proxy/other/server/DownloadUtils$saveFile$1
+     69 Lcom/nothing/launcher/setting/BaseHomePreviewFragment
+     69 Lcom/nothing/launcher/ossupport/vibrate/EffectType
+     69 Lcom/nothing/cardwidget/PointsProgressView
+     68 Lcom/nothing/proxy/wifi/NothingP2pMonitor
+     67 Lcom/nothing/search/bean/launcher/WidgetSearchResult
+     67 Lcom/nothing/search/bean/launcher/AppSearchResult
+     67 Lcom/nothing/launcher/ossupport/onlineconfig/SingleResultBean
+     67 Lcom/nothing/launcher/card/d
+     67 Lcom/nothing/cardwidget/mediaplayer/utils/DisplayUtil
+     66 Lcom/nothing/launcher/hiddenapps/NTLauncherDatabase
+     66 Lcom/nothing/launcher/card/a
+     66 Lcom/nothing/launcher/card/J
+     65 Lcom/nothing/launcher/setting/view/PanelSwitchPreference
+     65 Lcom/nothing/launcher/setting/view/HomeScreenPreview
+     65 Lcom/nothing/launcher/ossupport/onlineconfig/WhiteContentBean
+     65 Lcom/nothing/essential/search/sdk/data/Daily10ForecastEsV2
+     65 Lcom/nothing/essential/search/data/model/Attendee
+     65 Lcom/nothing/cardwidget/FlashTextView
+     64 Lcom/nothing/experience/utils/wlf
+     64 Lcom/nothing/experience/AppTracking
+     64 Lcom/nothing/essential/search/sdk/data/RealFeelTemperatureForEsV2
+     64 Lcom/nothing/essential/search/sdk/data/Hourly12ForecastForEsV2
+     64 Lcom/nothing/cardwidget/R$id
+     63 Lcom/nothing/proxy/wifi/rzk$pjy
+     63 Lcom/nothing/launcher/setting/view/NTWallpaperPreview
+     63 Lcom/nothing/launcher/hiddenapps/view/SmartEntranceContainer
+     62 Lcom/nothing/essential/search/sdk/data/VisibilityForEsV2
+     62 Lcom/nothing/essential/search/sdk/data/RelativeHumidityForEsV2
+     62 Lcom/nothing/essential/search/sdk/data/CommonEsSearchResult
+     62 Lcom/nothing/essential/search/data/tools/ColorResult
+     61 Lcom/nothing/launcher/allapps/search/NTAllAppsRecyclerView
+     61 Lcom/nothing/cardwidget/mediaplayer/entity/PlaybackStateAction
+     60 Lcom/nothing/proxy/other/server/DownloadUtils$downloadFile$2
+     60 Lcom/nothing/cardservice/model/CardWidgetShortCut
+     59 Lcom/nothing/launcher/track/a
+     59 Lcom/nothing/launcher/setting/screenlayout/ConfigPreferenceFragment
+     58 Lcom/nothing/launcher/views/CircleImageBar
+     58 Lcom/nothing/launcher/privatespace/viewmodel/BaseViewModel$UIState
+     58 Lcom/nothing/launcher/folder/customisation/k
+     58 Lcom/nothing/cardwidget/mediaplayer/entity/MusicControlEvent
+     58 Lcom/nothing/cardwidget/aiwidget/AIWidgetServiceProxy
+     57 Lcom/nothing/search/bean/launcher/ShortCutInfo
+     57 Lcom/nothing/essential/search/data/repository/qs/tile/TileSpec
+     57 Lcom/nothing/cardwidget/pedometer/WalkingData
+     56 Lcom/nothing/experience/datas/EventProvider
+     56 Lcom/nothing/essential/search/data/repository/qs/tile/QSSettingsTilesRepository
+     55 Lcom/nothing/proxy/periodic/lmr
+     55 Lcom/nothing/launcher/card/L
+     55 Lcom/nothing/cardwidget/mediaplayer/view/ViewPagerAdapter$MediaItemViewHolder
+     55 Lcom/nothing/cardwidget/mediaplayer/view/MediaPlayerContainerView$AnimStateHandler
+     55 Lcom/nothing/cardwidget/battery/entity/DeviceType
+     54 Lcom/nothing/launcher/widgets/view/NtWidgetsPageIndicator
+     54 Lcom/nothing/launcher/card/f
+     54 Lcom/nothing/experience/service/xnp
+     53 Lcom/nothing/proxy/thermal/kqr
+     53 Lcom/nothing/launcher/widget/LocalWallpaperColorsExtractor
+     53 Lcom/nothing/launcher/setting/screenlayout/CustomListPrefItem
+     52 Lcom/nothing/cardwidget/pedometer/Shape
+     51 Lcom/nothing/proxy/stability/pjy
+     51 Lcom/nothing/proxy/sleeptight/ztk
+     51 Lcom/nothing/experience/App$pjy
+     51 Lcom/nothing/essential/search/data/tools/SimpleResult
+     51 Lcom/nothing/essential/search/data/model/FileOpenParams
+     51 Lcom/nothing/essential/search/data/model/ContactEmail
+     51 Lcom/nothing/cardwidget/aiwidget/IAIWidgetService
+     51 Lcom/nothing/cardwidget/PointsProgressView$CircleData
+     50 Lcom/nothing/proxy/thermal/pjy
+     49 Lcom/nothing/proxy/thermal/eoj
+     49 Lcom/nothing/proxy/power/xnp
+     49 Lcom/nothing/launcher/privatespace/view/DialogGuide
+     49 Lcom/nothing/essential/search/data/tools/unit/UnitResult
+     49 Lcom/nothing/essential/search/data/model/ProfileGridRow
+     49 Lcom/nothing/cardwidget/pedometer/PedometerStepsInfo
+     48 Lcom/nothing/proxy/other/server/DownloadInfo
+     48 Lcom/nothing/proxy/other/bnv
+     48 Lcom/nothing/onlineconfig/ConfigObserver
+     48 Lcom/nothing/launcher/NTLauncherApplication$a
+     48 Lcom/nothing/essential/search/data/tools/ConvertResult
+     48 Lcom/nothing/cardwidget/battery/entity/BatteryStatus
+     47 Lcom/nothing/launcher/ossupport/onlineconfig/a
+     46 Lcom/nothing/proxy/thermal/rgt
+     46 Lcom/nothing/proxy/sleeptight/ocs$pjy
+     46 Lcom/nothing/launcher/card/CardWidgetAddFlowHandler
+     46 Lcom/nothing/launcher/allapps/smart/SmartFolderIcon
+     46 Lcom/nothing/essential/search/sdk/data/KnowledgeDataV2$SourceDataV2
+     46 Lcom/nothing/cardwidget/battery/timer/TimerFactory$TimerType
+     46 Lcom/nothing/NtFeaturesUtils
+     45 Lcom/nothing/proxy/sleeptight/ugf
+     45 Lcom/nothing/proxy/generategingtone/pjy$ugf
+     45 Lcom/nothing/launcher/views/ComposeWrapperView
+     45 Lcom/nothing/launcher/privatespace/view/PrivateAppsRecyclerView
+     45 Lcom/nothing/cardwidget/pedometer/PedometerWalkingBgView
+     44 Lcom/nothing/proxy/privatespace/ztk
+     44 Lcom/nothing/launcher/privatespace/PrivateSpaceController$a
+     44 Lcom/nothing/launcher/folder/customisation/a
+     44 Lcom/nothing/launcher/allapps/CategoryRefreshManager
+     43 Lcom/nothing/proxy/privatespace/ImportExportFilesService$lmr
+     43 Lcom/nothing/cardservice/BaseShareImageInfo
+     43 Lcom/nothing/cardhost/f$l
+     42 Lcom/nothing/proxy/privatespace/ImportExportFilesService
+     42 Lcom/nothing/launcher/widget/NTDockSearchBarLayout
+     42 Lcom/nothing/launcher/setup/b$a
+     42 Lcom/nothing/cardwidget/IRemoteService
+     42 Lcom/nothing/cardhost/f$e
+     41 Lcom/nothing/proxy/sleeptight/nud
+     41 Lcom/nothing/launcher/setting/screenlayout/ScreenLayoutConfigFragment$e$a$a
+     41 Lcom/nothing/launcher/privatespace/view/NTNestedScrollView
+     41 Lcom/nothing/launcher/ossupport/onlineconfig/ESDeviceSupportConfig
+     41 Lcom/nothing/launcher/ossupport/onlineconfig/AiWidgetConfig
+     41 Lcom/nothing/launcher/card/s
+     41 Lcom/nothing/experience/network/JsonHttpListener
+     41 Lcom/nothing/essential/search/data/model/SearchResult$DefaultImpls
+     41 Lcom/nothing/cardservice/bean/StickerResourceInfo
+     40 Lcom/nothing/launcher/allapps/net/CategoryResponse
+     40 Lcom/nothing/commBase/deferred/DeferringController
+     40 Lcom/nothing/cardwidget/aiwidget/AIServiceBinderHelper$CancelAbleBindTask
+     40 Lcom/nothing/cardhost/k
+     39 Lcom/nothing/proxy/thermal/ihd
+     39 Lcom/nothing/proxy/NothingService$pjy
+     39 Lcom/nothing/experience/n
+
+[SECTION TRUNCATED BY COMPACT REPORT GENERATOR]
+
+
+=================================================================
+SECTION: 13_COMPATIBILITY.txt
+=================================================================
+==================================================
+PRELIMINARY PORT COMPATIBILITY CHECKS
+Generated: Tue Dec 22 23:06:45 +10 2026
+==================================================
+
+### Known donor image sizes
+odm.img | 334868480 bytes
+product.img | 2093457408 bytes
+system.img | 1034530816 bytes
+system_dlkm.img | 11825152 bytes
+system_ext.img | 719962112 bytes
+vendor.img | 1650835456 bytes
+vendor_dlkm.img | 38514688 bytes
+
+### Target device details from prior project notes
+Model: OnePlus CPH2569
+Internal model: OP5953L1
+Codename: ziti
+SoC: Qualcomm SM7325 / Snapdragon 782G
+Installed stock Android: OxygenOS 15 / API 35
+Vendor SDK: 30
+VNDK: 30
+Dynamic partitions: enabled
+Virtual A/B: enabled
+
+### Donor-specific HAL references
+		<name>vendor.noth.hardware.wifi.supplicant</name>
+		<name>vendor.qti.hardware.wifi.supplicant</name>
+	<name>vendor.qti.hardware.wifidisplaysession</name>
+        <name>vendor.noth.hardware.camera</name>
+        <name>vendor.noth.hardware.charge</name>
+        <name>vendor.noth.hardware.sensor.sensor_extension</name>
+        <name>vendor.noth.hardware.stability</name>
+        <name>vendor.qti.ImsRtpService</name>
+        <name>vendor.qti.data.factoryservice</name>
+        <name>vendor.qti.data.txpwrservice</name>
+        <name>vendor.qti.diaghal</name>
+        <name>vendor.qti.gnss</name>
+        <name>vendor.qti.hardware.AGMIPC</name>
+        <name>vendor.qti.hardware.ListenSoundModel</name>
+        <name>vendor.qti.hardware.alarm</name>
+        <name>vendor.qti.hardware.bluetooth_audio</name>
+        <name>vendor.qti.hardware.bluetooth_sar</name>
+        <name>vendor.qti.hardware.btconfigstore</name>
+        <name>vendor.qti.hardware.bttpi</name>
+        <name>vendor.qti.hardware.cacert</name>
+        <name>vendor.qti.hardware.camera.offlinecamera</name>
+        <name>vendor.qti.hardware.camera.postproc</name>
+        <name>vendor.qti.hardware.capabilityconfigstore</name>
+        <name>vendor.qti.hardware.data.connectionaidl</name>
+        <name>vendor.qti.hardware.data.connectionfactory</name>
+        <name>vendor.qti.hardware.data.iwlandata</name>
+        <name>vendor.qti.hardware.display.color</name>
+        <name>vendor.qti.hardware.display.config</name>
+        <name>vendor.qti.hardware.display.demura</name>
+        <name>vendor.qti.hardware.display.mapper</name>
+        <name>vendor.qti.hardware.display.postproc</name>
+        <name>vendor.qti.hardware.dpmaidlservice</name>
+        <name>vendor.qti.hardware.dsp</name>
+        <name>vendor.qti.hardware.embmssl</name>
+        <name>vendor.qti.hardware.factory</name>
+        <name>vendor.qti.hardware.fm</name>
+        <name>vendor.qti.hardware.limits</name>
+        <name>vendor.qti.hardware.mwqemadapteraidlservice</name>
+        <name>vendor.qti.hardware.pal</name>
+        <name>vendor.qti.hardware.perf2</name>
+        <name>vendor.qti.hardware.power.powermodule</name>
+        <name>vendor.qti.hardware.qccsyshal</name>
+        <name>vendor.qti.hardware.qspa</name>
+        <name>vendor.qti.hardware.radio.am</name>
+        <name>vendor.qti.hardware.radio.atfwd</name>
+        <name>vendor.qti.hardware.radio.ims</name>
+        <name>vendor.qti.hardware.radio.internal.deviceinfo</name>
+        <name>vendor.qti.hardware.radio.lpa</name>
+        <name>vendor.qti.hardware.radio.qcrilhook</name>
+        <name>vendor.qti.hardware.radio.qtiradio</name>
+        <name>vendor.qti.hardware.radio.qtiradioconfig</name>
+        <name>vendor.qti.hardware.radio.uim</name>
+        <name>vendor.qti.hardware.radio.uim_remote_client</name>
+        <name>vendor.qti.hardware.radio.uim_remote_server</name>
+        <name>vendor.qti.hardware.servicetrackeraidl</name>
+        <name>vendor.qti.hardware.sigma_miracast</name>
+        <name>vendor.qti.hardware.wifi.wifilearner</name>
+        <name>vendor.qti.ims.callinfo</name>
+        <name>vendor.qti.ims.datachannelservice</name>
+        <name>vendor.qti.ims.factory</name>
+        <name>vendor.qti.ims.factoryaidlservice</name>
+        <name>vendor.qti.qccvndhal_aidl</name>
+        <name>vendor.qti.qspmhal</name>
+       <name>vendor.qti.hardware.qseecom</name>
+
+### Image size vs known target logical partition sizes
+Target A slot (previously observed):
+system:     858947584 bytes
+system_ext: 1060511744 bytes
+vendor:     716062720 bytes
+product:    8978432 bytes
+odm:        1731448832 bytes
+
+WARNING:
+This report is static analysis, not proof of boot compatibility.
+Do not flash donor vendor, odm, boot, dtbo or kernel modules.
+Do not resize or delete target partitions based on this report alone.
+
+
+=================================================================
+SECTION: 14_TOOL_CHECKS.txt
+=================================================================
+==================================================
+TOOL AVAILABILITY AND COLLECTION STATUS
+Generated: Tue Dec 22 23:06:46 +10 2026
+==================================================
+
+[OK] java -> /usr/bin/java
+[OK] python3 -> /usr/bin/python3
+[NOT FOUND] adb
+[NOT FOUND] fastboot
+[OK] file -> /usr/bin/file
+[OK] find -> /usr/bin/find
+[OK] grep -> /usr/bin/grep
+[OK] sed -> /usr/bin/sed
+[OK] awk -> /usr/bin/awk
+[OK] readelf -> /usr/bin/readelf
+[OK] aarch64-linux-gnu-readelf -> /usr/bin/aarch64-linux-gnu-readelf
+[OK] fsck.erofs -> /usr/bin/fsck.erofs
+[OK] dump.erofs -> /usr/bin/dump.erofs
+[NOT FOUND] 7z
+[OK] unzip -> /usr/bin/unzip
+[NOT FOUND] zip
+[OK] sha256sum -> /usr/bin/sha256sum
+
+Apktool 3:
+3.0.3
+
+Reports generated:
+00_SUMMARY.txt | 2063 bytes
+01_DEVICE_INFO.txt | 23133 bytes
+02_PARTITIONS.txt | 11879 bytes
+03_APK_INVENTORY.txt | 34491 bytes
+04_APK_PERMISSIONS.txt | 26694 bytes
+05_FRAMEWORK.txt | 41981 bytes
+06_VINTF_HAL.txt | 199727 bytes
+07_NATIVE_LIBRARIES.txt | 3288578 bytes
+08_INIT_SERVICES.txt | 216576 bytes
+09_SELINUX.txt | 522844 bytes
+10_PROPERTIES.txt | 34017 bytes
+11_NOTHING_COMPONENTS.txt | 1012862 bytes
+12_DEPENDENCIES.txt | 81301 bytes
+13_COMPATIBILITY.txt | 4569 bytes
+14_TOOL_CHECKS.txt | 726 bytes
+ANALYZER_LOG.txt | 204 bytes
+NothingPort_Report.txt | 139516 bytes
